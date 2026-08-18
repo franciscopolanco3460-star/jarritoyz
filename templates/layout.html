@@ -1,0 +1,658 @@
+
+```
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %} {% endblock %}</title>
+
+    <meta
+        name="description"
+        content="Jarrito_Hats - Tienda de gorras y streetwear con marcas como New Era, Barbas Hats, Dandy Hats, Rude Awakenings, InnedIt y JC Hats."
+    >
+
+<link rel="stylesheet" href="{{ url_for('static', filename='/css/styles.css')}}">
+</head>
+
+
+<body>
+
+    <!-- =========================================================
+         BARRA SUPERIOR
+    ========================================================== -->
+
+    <div class="top-bar">
+        🚚 Envío gratis en compras mayores a $999 MXN
+        &nbsp; | &nbsp;
+        🧢 Calidad, estilo y actitud en cada gorra.
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+
+    <header id="header">
+
+        <div class="contenedor header-main">
+
+
+            <!-- LOGOTIPO -->
+
+            <a
+                href="#inicio"
+                class="brand"
+                aria-label="Jarrito Hats - Inicio">
+
+                <div class="brand-logo">
+
+    <svg viewBox="0 0 100 100" role="img" aria-label="Lobo urbano con gorra negra estilo graffiti">
+<g class="wolf-mark">
+<path d="M19 29 L29 8 L43 19 Q50 16 57 19 L71 8 L81 29 L77 55 Q73 78 50 88 Q27 78 23 55 Z" fill="#182329" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M29 38 Q37 28 50 30 Q63 28 71 38 L67 64 Q61 78 50 81 Q39 78 33 64 Z" fill="#6b7d85" stroke="#0a1720" stroke-width="2"/>
+<path d="M31 30 Q36 13 50 12 Q64 13 69 30 L67 40 Q50 34 33 40 Z" fill="#07090b" stroke="#000" stroke-width="2.5"/>
+<path d="M22 36 Q50 25 78 36 Q85 38 89 43 Q60 49 32 44 Q25 42 22 36 Z" fill="#080a0c" stroke="#000" stroke-width="2.7"/>
+<path d="M46 18 l4 10 11 1 -8 7 2 11 -9 -5 -9 5 2 -11 -8 -7 11 -1 z" fill="#f8f8f8"/>
+<path d="M43 31 l8 -4 8 5 -4 6 -8 -4 -6 4 z" fill="none" stroke="#303538" stroke-width="1.5" opacity=".75"/>
+<circle cx="50" cy="40" r="6.5" fill="#050607" stroke="#d9dee0" stroke-width="1.6"/>
+<path d="M47 40 Q50 37 53 40 L53 44 Q50 47 47 44 Z" fill="#e9edef"/>
+<circle cx="49" cy="41" r=".8" fill="#050607"/><circle cx="51" cy="41" r=".8" fill="#050607"/>
+<path d="M39 50 Q44 45 49 49 M61 50 Q56 45 51 49" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="43" cy="53" r="2.4" fill="#FEFCFB"/><circle cx="57" cy="53" r="2.4" fill="#FEFCFB"/>
+<path d="M46 61 Q50 58 54 61 L50 66 Z" fill="#0b1115"/>
+<path d="M50 66 Q45 71 41 68 M50 66 Q55 71 59 68" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+</g></svg>
+
+</div><div class="brand-text">
+
+                    <div class="brand-name">
+                        Jarrito<span>_Hats</span>
+                    </div>
+
+                    <span class="brand-subtitle">
+                        ESTILO · CALIDAD · ACTITUD
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- BUSCADOR -->
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="¿Qué gorra estás buscando?"
+                    aria-label="Buscar productos">
+
+                <button
+                    class="search-icon"
+                    id="searchButton"
+                    aria-label="Buscar">
+
+                    🔍
+
+                </button>
+
+            </div>
+
+
+            <!-- ACCIONES -->
+
+            <div class="header-actions">
+
+                <button
+                    class="header-action"
+                    id="loginButton"
+                    aria-label="Iniciar sesión">
+
+                    👤
+
+                </button>
+
+                <button
+                    class="header-action"
+                    id="registerButton"
+                    aria-label="Crear una cuenta">
+
+                    ♡
+
+                </button>
+
+                <button
+                    class="header-action"
+                    id="cartButton"
+                    aria-label="Abrir carrito">
+
+                    🛒
+
+                    <span
+                        class="cart-count"
+                        id="cartCount">
+
+                        0
+
+                    </span>
+
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAV -->
+
+        <nav id="mainNav">
+
+            <div class="contenedor nav-inner">
+
+                <a
+                    class="nav-link"
+                    href="#inicio">
+                    Inicio
+                </a>
+
+                <a
+                    class="nav-link"
+                    href="#productos">
+                    Gorras
+                </a>
+
+                <a
+                    class="nav-link"
+                    href="#colecciones">
+                    Colecciones
+                </a>
+
+                <a
+                    class="nav-link"
+                    href="#nosotros">
+                    Nosotros
+                </a>
+
+                <a
+                    class="nav-link"
+                    href="#como-comprar">
+                    Cómo comprar
+                </a>
+
+                <a
+                    class="nav-link"
+                    href="#contacto">
+                    Contacto
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+  <main>{% block contenido %} {% endblock %}</main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer id="contacto">
+
+        <div class="contenedor">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-brand">
+
+                    <div class="brand">
+
+                        <div class="brand-logo">
+
+    <svg viewBox="0 0 100 100" role="img" aria-label="Lobo urbano con gorra negra estilo graffiti">
+<g class="wolf-mark">
+<path d="M19 29 L29 8 L43 19 Q50 16 57 19 L71 8 L81 29 L77 55 Q73 78 50 88 Q27 78 23 55 Z" fill="#182329" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M29 38 Q37 28 50 30 Q63 28 71 38 L67 64 Q61 78 50 81 Q39 78 33 64 Z" fill="#6b7d85" stroke="#0a1720" stroke-width="2"/>
+<path d="M31 30 Q36 13 50 12 Q64 13 69 30 L67 40 Q50 34 33 40 Z" fill="#07090b" stroke="#000" stroke-width="2.5"/>
+<path d="M22 36 Q50 25 78 36 Q85 38 89 43 Q60 49 32 44 Q25 42 22 36 Z" fill="#080a0c" stroke="#000" stroke-width="2.7"/>
+<path d="M46 18 l4 10 11 1 -8 7 2 11 -9 -5 -9 5 2 -11 -8 -7 11 -1 z" fill="#f8f8f8"/>
+<path d="M43 31 l8 -4 8 5 -4 6 -8 -4 -6 4 z" fill="none" stroke="#303538" stroke-width="1.5" opacity=".75"/>
+<circle cx="50" cy="40" r="6.5" fill="#050607" stroke="#d9dee0" stroke-width="1.6"/>
+<path d="M47 40 Q50 37 53 40 L53 44 Q50 47 47 44 Z" fill="#e9edef"/>
+<circle cx="49" cy="41" r=".8" fill="#050607"/><circle cx="51" cy="41" r=".8" fill="#050607"/>
+<path d="M39 50 Q44 45 49 49 M61 50 Q56 45 51 49" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="43" cy="53" r="2.4" fill="#FEFCFB"/><circle cx="57" cy="53" r="2.4" fill="#FEFCFB"/>
+<path d="M46 61 Q50 58 54 61 L50 66 Z" fill="#0b1115"/>
+<path d="M50 66 Q45 71 41 68 M50 66 Q55 71 59 68" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+</g></svg>
+
+</div><div class="brand-text">
+
+                            <div class="brand-name"
+                                 style="color:white;">
+
+                                Jarrito<span>_Hats</span>
+
+                            </div>
+
+                            <span class="brand-subtitle">
+                                ESTILO · CALIDAD · ACTITUD
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        Estilo, calidad y actitud en cada gorra.
+                        Diseños creados para quienes quieren
+                        destacar.
+                    </p>
+
+                </div>
+
+
+                <!-- ENLACES -->
+
+                <div>
+
+                    <h3 class="footer-title">
+                        Enlaces
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#inicio">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#productos">
+                                Gorras
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#colecciones">
+                                Colecciones
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#nosotros">
+                                Nosotros
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contacto">
+                                Contacto
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- AYUDA -->
+
+                <div>
+
+                    <h3 class="footer-title">
+                        Ayuda
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#">
+                                Preguntas frecuentes
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Envíos
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Cambios y devoluciones
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Términos y condiciones
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Aviso de privacidad
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONTACTO -->
+
+                <div>
+
+                    <h3 class="footer-title">
+                        Contacto
+                    </h3>
+
+                    <div class="contact-item">
+                        ✉ hola@jarritohats.com
+                    </div>
+
+                    <div class="contact-item">
+                        ☎ +52 81 1234 5678
+                    </div>
+
+                    <div class="contact-item">
+                        📍 Monterrey, N.L. México
+                    </div>
+
+                    <div class="contact-item">
+                        🟢 Atención por WhatsApp
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 Jarrito_Hats.
+                Todos los derechos reservados.
+                |
+                Diseño web académico.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         WHATSAPP
+    ========================================================== -->
+
+    <a
+        href="#"
+        class="whatsapp"
+        aria-label="Contactar por WhatsApp"
+        title="WhatsApp">
+
+        ☎
+
+    </a>
+
+
+    <!-- =========================================================
+         MODAL LOGIN
+    ========================================================== -->
+
+    <div
+        class="modal"
+        id="loginModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginTitle">
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                data-close="loginModal"
+                aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+            <h2 id="loginTitle">
+                Iniciar Sesión
+            </h2>
+
+            <p>
+                Bienvenido nuevamente a Jarrito_Hats.
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary modal-submit">
+
+                    Iniciar Sesión
+
+                </button>
+
+
+                <div
+                    class="form-message"
+                    id="loginMessage">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL REGISTRO
+    ========================================================== -->
+
+    <div
+        class="modal"
+        id="registerModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="registerTitle">
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                data-close="registerModal"
+                aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+            <h2 id="registerTitle">
+                Crear una cuenta
+            </h2>
+
+            <p>
+                Únete a la comunidad Jarrito_Hats.
+            </p>
+
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="registerName">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="registerEmail">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="registerPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary modal-submit">
+
+                    Registrarme
+
+                </button>
+
+
+                <div
+                    class="form-message"
+                    id="registerMessage">
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL CARRITO
+    ========================================================== -->
+
+    <div
+        class="modal cart-modal"
+        id="cartModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cartTitle">
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                data-close="cartModal"
+                aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+            <h2 id="cartTitle">
+                Tu carrito
+            </h2>
+
+            <div
+                class="cart-empty"
+                id="cartContent">
+
+                <span class="cart-empty-icon">
+                    🛒
+                </span>
+
+                Tu carrito está vacío.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+   
+<script src="{{ url_for('static', filename='/js/scripts.js')}}"></script>
+</body>
+</html>
+
+```
+
