@@ -225,16 +225,16 @@
             </p>
 
 
-            <form id="loginForm">
+            <form action="/signup" method="post" id="loginForm">
 
                 <div class="form-group">
 
                     <label for="loginEmail">
                         Correo electrónico
                     </label>
-
+                    
                     <input
-                        type="email"
+                        type="email" name="correo"
                         id="loginEmail"
                         required>
 
@@ -248,7 +248,7 @@
                     </label>
 
                     <input
-                        type="password"
+                        type="password" name="clave"
                         id="loginPassword"
                         required>
 
@@ -308,18 +308,18 @@
             </p>
 
 
-            <form id="registerForm">
+            <form action="/signup" method="post" id="registerForm">
 
                 <div class="form-group">
 
                     <label for="registerName">
                         Nombre
                     </label>
-
                     <input
-                        type="text"
-                        id="registerName"
+                        type="text" name="nombre"
+                        id="nombre completo"
                         required>
+                    
 
                 </div>
 
