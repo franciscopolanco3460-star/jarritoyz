@@ -1,11 +1,19 @@
 from flask import Flask, render_template, url_for, request, redirect, flash
 from flask_mysqldb import MySQL
+from flask_login import LoginManager, login_user, logout_user, login_required
 from config import config
+from models.entities.User import User
+from models.ModelUser import ModelUser
 from werkzeug.security import generate_password_hash
 
 jarritohatsApp = Flask(__name__)
 db             = MySQL(jarritohatsApp)
+adminUsuarios  = LoginManager(sonricksstoreApp)
 jarritohatsApp.config.from_object(config['development'])
+
+@adminUsuarios.user_loader
+def agregarUsuario(id):
+    return ModelUser.get_by_id(db, id)
 
 @jarritohatsApp.route('/')
 def home():
