@@ -106,23 +106,22 @@
 
             <div class="header-actions">
 
-                <button
+                <a
                     class="header-action"
-                    id="loginButton"
                     aria-label="Iniciar sesión">
 
-                    👤
+                    {{current_user.nombre}}
 
-                </button>
+            </a>
 
-                <button
+                <a
                     class="header-action"
-                    id="registerButton"
-                    aria-label="Crear una cuenta">
+                    href="{{url_for('signout')}}"
+                    aria-label="Cerrar sesion">
 
-                    ♡
+                    cerrar sesion
 
-                </button>
+            </a>
 
                 <button
                     class="header-action"
@@ -157,12 +156,14 @@
 
 
         <!-- NAV -->
-    {{% current_user.is.perfil == 'A' %}}
+    {% if current_user.is_authenticated %}
+    {% if current_user.perfil == 'A' %}
         {% include 'components/navbar_admin.html' %}
     {% else %}
-
     {% include 'components/navbar.html' %}
     {% endif %}
+    {% endif %}
+
     </header>
 
 
@@ -430,7 +431,7 @@
     ========================================================== -->
 
 
-<script src="{{ url_for('static', filename='/js/scripts.js')}}"></script>
+<script src="{{ url_for('static', filename='js/scripts.js')}}"></script>
 </body>
 </html>
 

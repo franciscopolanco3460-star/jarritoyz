@@ -28,7 +28,7 @@ def signup():
         clave  = request.form['clave']
         claveCifrada = generate_password_hash(clave)
         regUsuario = db.connection.cursor()
-        regUsuario.execute('INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)', (nombre, correo, claveCifrada))
+        regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
         db.connection.commit()
         return render_template('home.html')
 
@@ -38,7 +38,7 @@ def signup():
 @jarritohatsApp.route('/signin', methods=['GET', 'POST'])
 def signin():
     if request.method == 'POST':
-        usuario = User (0, None, request.form['correo'], request.form['clave'], None)
+        usuario = User(0, None, request.form['correo'], request.form['clave'], None)
         usuarioAutenticado = ModelUser.signin(db, usuario)
         if usuarioAutenticado is not None:
             if usuarioAutenticado.clave:

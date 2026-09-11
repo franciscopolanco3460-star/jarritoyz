@@ -1,6 +1,7 @@
 from models.entities.User import User
 
 class ModelUser():
+    @classmethod
     def signin(self, db, usuario):
         try:
             selUsuario = db.connection.cursor()
@@ -12,7 +13,7 @@ class ModelUser():
                 return None
         except Exception as ex:
             raise Exception(ex)
-
+    @classmethod
     def get_by_id(self, db, id):
         try:
             selUsuario = db.connection.cursor()
