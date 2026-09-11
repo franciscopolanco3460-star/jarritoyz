@@ -157,9 +157,12 @@
 
 
         <!-- NAV -->
+    {{% current_user.is.perfil == 'A' %}}
+        {% include 'components/navbar_admin.html' %}
+    {% else %}
 
-       {% include 'components/navbar.html' %}
-
+    {% include 'components/navbar.html' %}
+    {% endif %}
     </header>
 
 
@@ -171,16 +174,15 @@
 
 
     <!-- =========================================================
-         FOOTER
+        FOOTER
     ========================================================== -->
 
     {% include 'components/footer.html'%}
-   
     {% block scripts %} {% endblock %}
 
 
     <!-- =========================================================
-         WHATSAPP
+        WHATSAPP
     ========================================================== -->
 
     <a
@@ -195,7 +197,7 @@
 
 
     <!-- =========================================================
-         MODAL LOGIN
+    MODAL LOGIN
     ========================================================== -->
 
     <div
@@ -225,7 +227,7 @@
             </p>
 
 
-            <form action="{{url_for('signin') }}"
+            <form action="{{url_for('signin') }}" method="post"
 
                 <div class="form-group">
 
@@ -280,7 +282,7 @@
 
 
     <!-- =========================================================
-         MODAL REGISTRO
+        MODAL REGISTRO
     ========================================================== -->
 
     <div
@@ -310,7 +312,7 @@
             </p>
 
 
-            <form action="/signup" method="post" id="registerForm">
+            <form action="{{url_for('signup')}}" method="post">
 
                 <div class="form-group">
 
@@ -381,7 +383,7 @@
 
 
     <!-- =========================================================
-         MODAL CARRITO
+        MODAL CARRITO
     ========================================================== -->
 
     <div
@@ -424,10 +426,10 @@
 
 
     <!-- =========================================================
-         JAVASCRIPT
+        JAVASCRIPT
     ========================================================== -->
 
-   
+
 <script src="{{ url_for('static', filename='/js/scripts.js')}}"></script>
 </body>
 </html>

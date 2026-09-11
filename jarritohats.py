@@ -7,9 +7,10 @@ from models.ModelUser import ModelUser
 from werkzeug.security import generate_password_hash
 
 jarritohatsApp = Flask(__name__)
+jarritohatsApp.config.from_object(config['development'])
 db             = MySQL(jarritohatsApp)
 adminUsuarios  = LoginManager(jarritohatsApp)
-jarritohatsApp.config.from_object(config['development'])
+
 
 @adminUsuarios.user_loader
 def agregarUsuario(id):
@@ -27,12 +28,13 @@ def signup():
         clave  = request.form['clave']
         claveCifrada = generate_password_hash(clave)
         regUsuario = db.connection.cursor()
-        regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
+        regUsuario.execute('INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)', (nombre, correo, claveCifrada))
         db.connection.commit()
         return render_template('home.html')
 
     else:
-        return render_template('home.html')
+        return render_template('home.html') 
+    
 @jarritohatsApp.route('/signin', methods=['GET', 'POST'])
 def signin():
     if request.method == 'POST':
@@ -60,4 +62,4 @@ def signout():
     return redirect(url_for('home'))
 
 if __name__ == '__main__':
-    jarritohatsApp.run(port=2500)
+    jarritohatsApp.run(port=5000)
