@@ -65,7 +65,9 @@
 <path d="M50 66 Q45 71 41 68 M50 66 Q55 71 59 68" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
 </g></svg>
 
-</div><div class="brand-text">
+</div>
+
+<div class="brand-text">
 
                     <div class="brand-name">
                         Jarrito<span>_Hats</span>
@@ -157,8 +159,12 @@
 
 
         <!-- NAV -->
-
-       {% include 'components/navbar.html' %}
+        {% if current_user.is_authenticated % and current_user.perfil == 'A'%}
+        {% include 'components/navbar_admin.html' %}
+        {% else %}
+        {% include 'components/navbar.html' %}
+        {% endif %}
+        {% endif %}
 
     </header>
 
@@ -232,7 +238,11 @@
                     <label for="loginEmail">
                         Correo electrónico
                     </label>
-                    
+                    {% with mensajes = get_flashed_messages() %}
+                    {% if mensajes %}
+                    {% for m in mensajes %}
+                    <div class="alert alert-danger" role="alert">
+                   {{m}}
                     <input
                         type="email" 
                         name="correo"
@@ -240,7 +250,9 @@
                         required>
 
                 </div>
-
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
 
                 <div class="form-group">
 
