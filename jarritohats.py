@@ -57,7 +57,7 @@ def signin():
         return render_template('home.html')
 
 @jarritohatsApp.route('/signout', methods=['GET', 'POST'])
-def signout():
+def signout(): 
     logout_user()
     return redirect(url_for('home'))
 
