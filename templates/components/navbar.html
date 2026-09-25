@@ -1,4 +1,6 @@
-<div class="contenedor header-main">
+<header id="header">
+
+        <div class="contenedor header-main">
 
 
             <!-- LOGOTIPO -->
@@ -27,9 +29,7 @@
 <path d="M50 66 Q45 71 41 68 M50 66 Q55 71 59 68" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
 </g></svg>
 
-</div>
-
-<div class="brand-text">
+</div><div class="brand-text">
 
                     <div class="brand-name">
                         Jarrito<span>_Hats</span>
@@ -70,22 +70,23 @@
 
             <div class="header-actions">
 
-                <a
+                <button
                     class="header-action"
+                    id="loginButton"
                     aria-label="Iniciar sesión">
 
-                    {{current_user.nombre}}
+                    👤
 
-            </a>
+                </button>
 
-                <a
+                <button
                     class="header-action"
-                    href="{{url_for('signout')}}"
-                    aria-label="Cerrar sesion">
+                    id="registerButton"
+                    aria-label="Crear una cuenta">
 
-                    cerrar sesion
+                    ♡
 
-            </a>
+                </button>
 
                 <button
                     class="header-action"
@@ -120,7 +121,8 @@
 
 
         <!-- NAV -->
-          <nav id="mainNav">
+
+        <nav id="mainNav">
 
             <div class="contenedor nav-inner">
 
@@ -163,3 +165,5 @@
             </div>
 
         </nav>
+
+    </header>

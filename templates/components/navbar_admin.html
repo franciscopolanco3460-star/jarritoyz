@@ -1,4 +1,122 @@
- <nav id="mainNav">
+<header id="header">
+
+        <div class="contenedor header-main">
+
+
+            <!-- LOGOTIPO -->
+
+            <a
+                href="#inicio"
+                class="brand"
+                aria-label="Jarrito Hats - Inicio">
+
+                <div class="brand-logo">
+
+    <svg viewBox="0 0 100 100" role="img" aria-label="Lobo urbano con gorra negra estilo graffiti">
+<g class="wolf-mark">
+<path d="M19 29 L29 8 L43 19 Q50 16 57 19 L71 8 L81 29 L77 55 Q73 78 50 88 Q27 78 23 55 Z" fill="#182329" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M29 38 Q37 28 50 30 Q63 28 71 38 L67 64 Q61 78 50 81 Q39 78 33 64 Z" fill="#6b7d85" stroke="#0a1720" stroke-width="2"/>
+<path d="M31 30 Q36 13 50 12 Q64 13 69 30 L67 40 Q50 34 33 40 Z" fill="#07090b" stroke="#000" stroke-width="2.5"/>
+<path d="M22 36 Q50 25 78 36 Q85 38 89 43 Q60 49 32 44 Q25 42 22 36 Z" fill="#080a0c" stroke="#000" stroke-width="2.7"/>
+<path d="M46 18 l4 10 11 1 -8 7 2 11 -9 -5 -9 5 2 -11 -8 -7 11 -1 z" fill="#f8f8f8"/>
+<path d="M43 31 l8 -4 8 5 -4 6 -8 -4 -6 4 z" fill="none" stroke="#303538" stroke-width="1.5" opacity=".75"/>
+<circle cx="50" cy="40" r="6.5" fill="#050607" stroke="#d9dee0" stroke-width="1.6"/>
+<path d="M47 40 Q50 37 53 40 L53 44 Q50 47 47 44 Z" fill="#e9edef"/>
+<circle cx="49" cy="41" r=".8" fill="#050607"/><circle cx="51" cy="41" r=".8" fill="#050607"/>
+<path d="M39 50 Q44 45 49 49 M61 50 Q56 45 51 49" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="43" cy="53" r="2.4" fill="#FEFCFB"/><circle cx="57" cy="53" r="2.4" fill="#FEFCFB"/>
+<path d="M46 61 Q50 58 54 61 L50 66 Z" fill="#0b1115"/>
+<path d="M50 66 Q45 71 41 68 M50 66 Q55 71 59 68" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+</g></svg>
+
+</div><div class="brand-text">
+
+                    <div class="brand-name">
+                        Jarrito<span>_Hats</span>
+                    </div>
+
+                    <span class="brand-subtitle">
+                        ESTILO · CALIDAD · ACTITUD
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- BUSCADOR -->
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="¿Qué gorra estás buscando?"
+                    aria-label="Buscar productos">
+
+                <button
+                    class="search-icon"
+                    id="searchButton"
+                    aria-label="Buscar">
+
+                    🔍
+
+                </button>
+
+            </div>
+
+
+            <!-- ACCIONES -->
+
+            <div class="header-actions">
+
+                <a
+                    class="header-action"
+                    aria-label="Iniciar sesión"
+                    href="#">
+
+                    {{current_user.nombre}}
+
+                </a>
+
+                <a
+                    class="header-action"
+                    aria-label="Iniciar sesión"
+                    href="{{url_for('signout')}}">
+
+                    cerrar sesion
+
+                </a>
+
+
+                    <span
+                        class="cart-count"
+                        id="cartCount">
+
+                        0
+
+                    </span>
+
+                </button>
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAV -->
+
+        <nav id="mainNav">
 
             <div class="contenedor nav-inner">
 
@@ -41,7 +159,5 @@
             </div>
 
         </nav>
-        <!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-  Launch demo modal
-</button>
+
+    </header>
