@@ -60,6 +60,13 @@ def signin():
 def signout(): 
     logout_user()
     return redirect(url_for('home'))
+@jarritohatsApp.route('/sUsuario', methods=['GET', 'POST'])
+def sUsuario():
+    selUsuario = db.connection.cursor()
+    selUsuario.execute("SELECT * FROM usuario")
+    u = selUsuario.fetchall()
+    selUsuario.close()
+    return render_template('user.html')
 
 if __name__ == '__main__':
     jarritohatsApp.run(port=5000)
