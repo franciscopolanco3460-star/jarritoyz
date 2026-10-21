@@ -374,50 +374,6 @@
         );
 
 
-        /* ========================================================
-           FORMULARIO LOGIN
-        ========================================================= */
-
-        document
-            .getElementById("loginForm")
-            .addEventListener("submit", event => {
-
-                event.preventDefault();
-
-                const message =
-                    document.getElementById(
-                        "loginMessage"
-                    );
-
-                message.textContent =
-                    "Inicio de sesión simulado correctamente.";
-
-                message.classList.add("show");
-
-            });
-
-
-        /* ========================================================
-           FORMULARIO REGISTRO
-        ========================================================= */
-
-        document
-            .getElementById("registerForm")
-            .addEventListener("submit", event => {
-
-                event.preventDefault();
-
-                const message =
-                    document.getElementById(
-                        "registerMessage"
-                    );
-
-                message.textContent =
-                    "¡Cuenta creada correctamente!";
-
-                message.classList.add("show");
-
-            });
 
 
         /* ========================================================
