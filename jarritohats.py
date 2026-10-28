@@ -68,5 +68,7 @@ def sUsuario():
     selUsuario.close()
     return render_template('user.html')
 
+
+
 if __name__ == '__main__':
     jarritohatsApp.run(port=5000)
