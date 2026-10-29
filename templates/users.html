@@ -28,20 +28,57 @@
         <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+       <form action="{{url_for('iUsuario')}}" method="post">
       <div class="modal-body">
-        <form action="{{url_for('iUsuario')}}" method="post">
-            <input
+       
+          
+          <div class="form-group">
+                    <label for="registerName">
+                        Nombre
+                    </label>
+                    <input
                         type="text"
                         name="nombre"
                         id="registerName"
                         required>
-
-        </form>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">
+                        Correo electrónico
+                    </label>
+                    <input
+                        type="email"
+                        name="correo"
+                        id="registerEmail"
+                        required>
+                </div>
+                   <div class="form-group">
+                    <label for="registerPassword">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        name="clave"
+                        id="registerPassword"
+                        minlength="6"
+                        required>
+                </div>
+                   <div class="form-group">
+                    <label for="registerPerfil">Perfil</label>
+                      <select class="form-select" aria-label="Default select example">
+                        <option selected>Selecciona un perfil</option>
+                        <option value="1">Usuario</option>
+                        <option value="2">Administrador</option>
+                        <option value="3">Three</option>
+                      </select>
+                </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary">Save changes</button>
       </div>
+       </form>
     </div>
   </div>
 </div>
@@ -54,10 +91,80 @@
       <td>{{u[2]}}</td>
       <td>{{u[3] slice(1, 10)}}</td>
       <td>{{u[4]}}</td>
-      <td>BotonEditar</td>
+      <td><!-- Button update -->
+      <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#UpdateModal{{u[0]}}">
+      <i class="fa-solid fa-user-pen fa-lg" style="color: rgb(24, 143, 211);"></i>
+      </button></td>
       <td>BotonEliminar</td>
     </tr>
     
+    
+
+<!-- Modal update-->
+<div class="modal fade" id="UpdateModal{{u[0]}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+     <form action="{{url_for('uUsuario')}}" method="post">
+      <div class="modal-body">
+       
+          
+          <div class="form-group">
+                    <label for="registerName">
+                        Nombre
+                    </label>
+                    <input
+                        type="text"
+                        value="{{u[1]}}"
+                        name="nombre"
+                        id="registerName"
+                        required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail">
+                        Correo electrónico
+                    </label>
+                    <input
+                        type="email"
+                        value="{{u[2]}}"
+                        name="correo"
+                        id="registerEmail"
+                        required>
+                </div>
+                   <div class="form-group">
+                    <label for="registerPassword">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        value="{{u[3]}}"
+                        name="clave"
+                        id="registerPassword"
+                        minlength="6"
+                        required>
+                </div>
+                   <div class="form-group">
+                    <label for="registerPerfil">Perfil</label>
+                      <select class="form-select" aria-label="Default select example">
+                        <option selected value{{u[4]}}>{{u[4]}}</option>
+                        <option value="1">Usuario</option>
+                        <option value="2">Administrador</option>
+                        <option value="3">Three</option>
+                      </select>
+                </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+       </form>
+    </div>
+  </div>
+</div>
     {% endfor %}
   </tbody>
 </table>
