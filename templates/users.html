@@ -96,7 +96,12 @@
       <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#UpdateModal{{u[0]}}">
       <i class="fa-solid fa-user-pen fa-lg" style="color: rgb(24, 143, 211);"></i>
       </button></td>
-      <td>BotonEliminar</td>
+      <td>
+        <!-- Button delete modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#deleteModal{{u[0]}}">
+  <i class="fa-regular fa-trash-can fa-lg" style="color: rgb(116, 192, 252);"></i>
+</button>
+      </td>
     </tr>
     
     
@@ -109,7 +114,7 @@
         <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-     <form action="{{url_for('uUsuario')}}" method="post">
+     <form action="{{url_for('uUsuario',id=u(0))}}" method="post">
       <div class="modal-body">
        
           
@@ -166,6 +171,30 @@
     </div>
   </div>
 </div>
+
+
+<!-- Modal delete-->
+<div class="modal fade" id="deleteModal{{u[0]}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="{{url_for('dUsuario'id=u[0])}}" method="post">
+      <div class="modal-body">
+        <p><i class="fa-solid fa-circle-exclamation fa-2xl" style="color: rgb(255, 0, 0);"></i>
+          Seguro que deseas eliminar al usuario: {{u[1]}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-danger">eleminar usuario</button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+
     {% endfor %}
   </tbody>
 </table>

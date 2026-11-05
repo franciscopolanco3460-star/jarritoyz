@@ -1,4 +1,7 @@
-
+selUsuario = db.connection.cursor()
+    selUsuario.execute("SELECT * FROM usuario")
+    u = selUsuario.fetchall()
+    selUsuario.close()
 ```
 <!DOCTYPE html>
 <html lang="es">
