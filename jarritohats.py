@@ -137,6 +137,14 @@ def uUsuario(id):
         else:
             return render_template('users.html')
 
+@jarritohatsApp.route('/sProducto', methods=['GET', 'POST'])
+@login_required
+def sProducto():
+        selProducto = db.connection.cursor()
+        selProducto.execute('SELECT = FROM prodcuto')
+        p = selProducto.fetchall()
+        selProducto.close()
+        return render_template('producto.html', prodcuto=p)
 
-            if __name__ == '__main__':
+        if __name__ == '__main__':
                 jarritohatsApp.run(port=5000)

@@ -2281,3 +2281,25 @@
             }
 
         }
+        .form-group textarea,
+.form-group select {
+    width: 100%;
+    border: 1px solid #dfe5e8;
+    border-radius: 6px;
+    padding: 0 13px;
+    outline: none;
+    background: var(--blanco);
+}
+
+.form-group select { height: 45px; }
+
+.form-group textarea {
+    padding: 12px 13px;
+    resize: vertical;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 4px rgba(18,130,162,.1);
+}
