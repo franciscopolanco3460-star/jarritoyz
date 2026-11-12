@@ -1,0 +1,768 @@
+{% extends 'layout.html' %}
+{% block titulo %} Jarrito_Hats | Estilo que se lleva {%  endblock %}
+{% block contenido %}
+
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        {% for p in productos %}
+    <div class="col">
+        <div class="card h-100">
+        <img src="/static/img/{{p[8]}}" class="card-img-top" alt="...">
+        <div class="card-body">
+        <h5 class="card-title">{{p[1]}}</h5>
+        <p class="card-text">{{p[2]}}</p>
+        <h3>${{p[4]}}</h3>
+        </div>
+     </div>
+    </div>
+        {% endfor %}
+
+    <div class="card h-100">
+      <img src="..." class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+        <!-- HERO -->
+
+        <section
+            class="hero"
+            id="inicio">
+
+            <div class="contenedor hero-content">
+
+
+                <article class="hero-copy">
+
+                    <div class="hero-tag">
+                        ESTILO QUE SE LLEVA
+                    </div>
+
+                    <h1>
+                        JARRITO<span>_HATS</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Gorras premium para quienes no quieren
+                        pasar desapercibidos. Diseños con actitud,
+                        identidad y un toque único.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a
+                            class="btn btn-primary"
+                            href="#colecciones">
+
+                            Ver colecciones →
+
+                        </a>
+
+                        <a
+                            class="btn btn-outline"
+                            href="#productos">
+
+                            Comprar ahora
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <div class="hero-product">
+
+                    <figure class="hero-product-card">
+
+                        <!-- GORRA SVG PRINCIPAL -->
+
+                                                <svg viewBox="0 0 700 450" role="img" aria-label="Lobo urbano de frente usando una gorra negra estilo graffiti">
+<ellipse cx="350" cy="395" rx="195" ry="23" fill="rgba(0,0,0,.28)"/>
+<g class="hero-wolf">
+<path d="M182 176 L220 58 L300 115 Q350 96 400 115 L480 58 L518 176 L492 292 Q474 352 350 382 Q226 352 208 292 Z" fill="#202c31" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+<path d="M235 190 Q276 135 350 140 Q424 135 465 190 L451 285 Q426 337 350 355 Q274 337 249 285 Z" fill="#73858c" stroke="#0a1720" stroke-width="5"/>
+<!-- gorra negra inspirada en la referencia -->
+<path d="M232 145 Q253 83 350 77 Q447 83 468 145 L456 190 Q350 160 244 190 Z" fill="#07090b" stroke="#050505" stroke-width="7"/>
+<path d="M207 164 Q350 126 493 164 Q542 177 574 207 Q460 238 344 229 Q252 222 207 164 Z" fill="#080a0c" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+<!-- textura graffiti sutil -->
+<path d="M270 108 l28 -14 13 12 -18 8 25 10 -37 6 z" fill="none" stroke="#2b3033" stroke-width="5" opacity=".7"/>
+<path d="M397 100 l23 8 -8 15 27 6 -19 8 -23 -11 z" fill="none" stroke="#2b3033" stroke-width="4" opacity=".65"/>
+<path d="M286 138 l25 -8 9 12 -22 5 z" fill="none" stroke="#343a3d" stroke-width="4" opacity=".65"/>
+<path d="M386 135 l31 -12 15 11 -23 8 16 9 -29 2 z" fill="none" stroke="#343a3d" stroke-width="4" opacity=".6"/>
+<!-- estrella frontal -->
+<path d="M350 104 l8 19 21 2 -16 14 5 21 -18 -11 -18 11 5 -21 -16 -14 21 -2 z" fill="#f8f8f8"/>
+<!-- emblema -->
+<circle cx="350" cy="158" r="22" fill="#050607" stroke="#d9dee0" stroke-width="3"/>
+<path d="M340 155 Q350 145 360 155 L358 168 Q350 177 342 168 Z" fill="#e9edef"/>
+<path d="M339 157 L334 152 M361 157 L366 152" stroke="#e9edef" stroke-width="3" stroke-linecap="round"/>
+<circle cx="346" cy="159" r="2" fill="#050607"/><circle cx="354" cy="159" r="2" fill="#050607"/>
+<!-- costuras -->
+<path d="M232 177 Q350 150 468 177" fill="none" stroke="#1c2225" stroke-width="4" opacity=".9"/>
+<path d="M250 181 Q350 160 450 181" fill="none" stroke="#30373a" stroke-width="2" opacity=".8"/>
+<!-- cara -->
+<path d="M278 222 Q305 199 331 218" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+<path d="M369 218 Q395 199 422 222" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="310" cy="230" rx="9" ry="12" fill="#05080a"/><ellipse cx="390" cy="230" rx="9" ry="12" fill="#05080a"/>
+<circle cx="313" cy="226" r="3.5" fill="#02C3F8"/><circle cx="393" cy="226" r="3.5" fill="#02C3F8"/>
+<path d="M305 266 Q350 242 395 266 L381 317 Q350 336 319 317 Z" fill="#8f9da2" stroke="#0a1720" stroke-width="5"/>
+<path d="M335 274 Q350 262 365 274 L350 290 Z" fill="#0b1115"/>
+<path d="M350 290 Q337 306 324 300 M350 290 Q363 306 376 300" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<path d="M267 259 L302 252 M433 259 L398 252" stroke="#202c31" stroke-width="7" stroke-linecap="round"/>
+</g></svg>
+
+                        <figcaption
+                            class="hero-product-label">
+
+                            SELECCIÓN PREMIUM · DROP 01
+
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BENEFICIOS -->
+
+        <section
+            class="benefits"
+            aria-label="Beneficios de compra">
+
+            <div class="contenedor benefits-grid">
+
+                <article class="benefit">
+
+                    <span class="benefit-icon">
+                        🚚
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Envíos a todo México
+                        </strong>
+
+                        <span>
+                            Rápido y seguro
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="benefit">
+
+                    <span class="benefit-icon">
+                        🛡️
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Compra protegida
+                        </strong>
+
+                        <span>
+                            100% segura
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="benefit">
+
+                    <span class="benefit-icon">
+                        🔄
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Cambios y devoluciones
+                        </strong>
+
+                        <span>
+                            Fáciles y sencillos
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <article class="benefit">
+
+                    <span class="benefit-icon">
+                        💙
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Atención personalizada
+                        </strong>
+
+                        <span>
+                            Estamos para ayudarte
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLECCIONES / MARCAS -->
+
+        <section
+            class="collections"
+            id="colecciones">
+
+            <div class="contenedor">
+
+                <header class="section-heading">
+
+                    <span class="section-script">
+                        Nuestras marcas
+                    </span>
+
+                    <h2>
+                        MARCAS DESTACADAS
+                    </h2>
+
+                    <p>
+                        Encuentra gorras de marcas reconocidas del
+                        mundo streetwear y urbano.
+                    </p>
+
+                </header>
+
+                <div class="collection-grid">
+
+                    <article class="collection-card">
+                        <h3>New Era</h3>
+                    </article>
+
+                    <article class="collection-card">
+                        <h3>Barbas Hats</h3>
+                    </article>
+
+                    <article class="collection-card">
+                        <h3>Dandy Hats</h3>
+                    </article>
+
+                    <article class="collection-card">
+                        <h3>Rude Awakenings</h3>
+                    </article>
+
+                    <article class="collection-card">
+                        <h3>InnedIt</h3>
+                    </article>
+
+                    <article class="collection-card">
+                        <h3>JC Hats</h3>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOSOTROS -->
+
+        <section
+            class="story"
+            id="nosotros">
+
+            <div class="contenedor story-grid">
+
+
+                <article class="story-main">
+
+                    <span>
+                        Más que gorras
+                    </span>
+
+                    <h2>
+                        Una actitud
+                    </h2>
+
+                    <p>
+                        En Jarrito_Hats creemos que una gorra
+                        no solo complementa tu outfit: representa
+                        quién eres, qué te gusta y la actitud con
+                        la que sales al mundo.
+                    </p>
+
+                    <br>
+
+                    <a
+                        href="#contacto"
+                        class="btn btn-primary"
+                        style="width:max-content;">
+
+                        Conoce nuestra historia →
+
+                    </a>
+
+                </article>
+
+
+                <!-- ASIDE -->
+
+                <aside class="story-aside">
+
+                    <h3>
+                        🔥 Más buscadas
+                    </h3>
+
+                    <article class="aside-product">
+                        <div class="mini-cap">🧢</div>
+                        <div>
+                            <strong>New Era 9FORTY</strong>
+                            <span>$999 MXN</span>
+                        </div>
+                    </article>
+
+                    <article class="aside-product">
+                        <div class="mini-cap">🧢</div>
+                        <div>
+                            <strong>Barbas Hats Signature</strong>
+                            <span>$1,099 MXN</span>
+                        </div>
+                    </article>
+
+                    <article class="aside-product">
+                        <div class="mini-cap">🧢</div>
+                        <div>
+                            <strong>Dandy Hats Classic</strong>
+                            <span>$1,199 MXN</span>
+                        </div>
+                    </article>
+
+                    <article class="aside-product">
+                        <div class="mini-cap">🧢</div>
+                        <div>
+                            <strong>Rude Awakenings Original</strong>
+                            <span>$1,099 MXN</span>
+                        </div>
+                    </article>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTOS / CARRUSEL DE GORRAS -->
+
+        <section class="products" id="productos">
+
+            <div class="contenedor">
+
+                <header class="section-heading">
+                    <span class="section-script">Gorras destacadas</span>
+                    <h2>Compra tu próxima gorra</h2>
+                    <p>
+                        Una selección de modelos de New Era y Rude Awakenings,
+                        tomados como referencia de las tiendas que compartiste.
+                    </p>
+                </header>
+
+                <div class="hat-carousel" aria-label="Carrusel de gorras">
+
+                    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Gorra anterior">‹</button>
+
+                    <div class="hat-track" id="hatTrack">
+
+                        <article class="hat-slide">
+                            <a href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-new">New Era</span>
+                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" alt="New Era New York Yankees Black on Black 59FIFTY" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>New Era</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">New Era</span>
+                                <h3>New York Yankees Black on Black 59FIFTY</h3>
+                                <div class="price-row"><span class="price">$999 MXN</span></div>
+                                <a class="add-cart hat-buy" href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer">Ver producto →</a>
+                            </div>
+                        </article>
+
+                        <article class="hat-slide">
+                            <a href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-new">New Era</span>
+                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" alt="New Era México M 9FORTY A-Frame Snapback Verde" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>New Era México</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">New Era</span>
+                                <h3>México M 9FORTY A-Frame Snapback Verde</h3>
+                                <div class="price-row"><span class="price">$559.30 MXN</span><span class="old-price">$799</span></div>
+                                <a class="add-cart hat-buy" href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer">Ver producto →</a>
+                            </div>
+                        </article>
+
+                        <article class="hat-slide">
+                            <a href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-new">New Era</span>
+                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/mlb" alt="Selección de gorras New Era MLB" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>New Era MLB</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">New Era</span>
+                                <h3>Colección MLB</h3>
+                                <div class="price-row"><span class="price">Desde $999 MXN</span></div>
+                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer">Ver colección →</a>
+                            </div>
+                        </article>
+
+                        <article class="hat-slide">
+                            <a href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-sale">Rude</span>
+                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings Crystal Black" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">Rude Awakenings</span>
+                                <h3>Rude Awakenings Crystal Black</h3>
+                                <div class="price-row"><span class="price">$2,099 MXN</span></div>
+                                <a class="add-cart hat-buy" href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer">Ver producto →</a>
+                            </div>
+                        </article>
+
+                        <article class="hat-slide">
+                            <a href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-sale">Rude</span>
+                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings colección" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">Rude Awakenings</span>
+                                <h3>Selección Rude Awakenings</h3>
+                                <div class="price-row"><span class="price">Desde $1,599 MXN</span></div>
+                                <a class="add-cart hat-buy" href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer">Ver colección →</a>
+                            </div>
+                        </article>
+
+                        <article class="hat-slide">
+                            <a href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                                <div class="hat-image-wrap">
+                                    <span class="badge badge-new">New Era</span>
+                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/gorras-de-beisbol" alt="Gorras de béisbol New Era" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+                                    <div class="hat-fallback">🧢<small>New Era Baseball</small></div>
+                                </div>
+                            </a>
+                            <div class="hat-info">
+                                <span class="product-brand">New Era</span>
+                                <h3>Selección de gorras de béisbol</h3>
+                                <div class="price-row"><span class="price">Desde $559 MXN</span></div>
+                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer">Explorar →</a>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Siguiente gorra">›</button>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots" aria-label="Seleccionar gorra"></div>
+
+            </div>
+
+        </section>
+
+        <!-- COMO COMPRAR -->
+
+        <section
+            class="how"
+            id="como-comprar">
+
+            <div class="contenedor">
+
+                <header class="section-heading">
+
+                    <span class="section-script">
+                        Fácil y rápido
+                    </span>
+
+                    <h2>
+                        ¿Cómo comprar?
+                    </h2>
+
+                    <p>
+                        En solo 4 pasos tienes tu gorra en camino.
+                    </p>
+
+                </header>
+
+
+                <ol class="steps-grid">
+
+                    <li class="step">
+
+                        <div class="step-number">
+                            1
+                        </div>
+
+                        <h3>
+                            Regístrate
+                        </h3>
+
+                        <p>
+                            Crea tu cuenta en unos segundos.
+                        </p>
+
+                    </li>
+
+
+                    <li class="step">
+
+                        <div class="step-number">
+                            2
+                        </div>
+
+                        <h3>
+                            Explora
+                        </h3>
+
+                        <p>
+                            Busca tu estilo favorito.
+                        </p>
+
+                    </li>
+
+
+                    <li class="step">
+
+                        <div class="step-number">
+                            3
+                        </div>
+
+                        <h3>
+                            Compra
+                        </h3>
+
+                        <p>
+                            Agrega al carrito y realiza tu pedido.
+                        </p>
+
+                    </li>
+
+
+                    <li class="step">
+
+                        <div class="step-number">
+                            4
+                        </div>
+
+                        <h3>
+                            Disfruta
+                        </h3>
+
+                        <p>
+                            Recibe tu gorra y úsala con actitud.
+                        </p>
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROMOCIÓN -->
+
+        <section class="promo">
+
+            <div class="contenedor">
+
+                <article class="promo-card">
+
+                    <div class="promo-copy">
+
+                        <span>
+                            Drop limitado
+                        </span>
+
+                        <h2>
+                            Ediciones especiales
+                        </h2>
+
+                        <p>
+                            No te quedes sin la tuya.
+                            Descubre modelos y ediciones especiales de nuestras
+                            marcas invitadas antes de que se agoten.
+                        </p>
+
+                        <a
+                            class="btn btn-primary"
+                            href="#productos">
+
+                            Ver ahora →
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- INSTAGRAM -->
+
+        <section class="social-feed">
+
+            <div class="contenedor">
+
+                <header class="section-heading">
+
+                    <span class="section-script">
+                        Comunidad
+                    </span>
+
+                    <h2>
+                        Síguenos en Instagram
+                    </h2>
+
+                    <p>
+                        Comparte tu estilo con
+                        <strong>#JarritoHats</strong>.
+                    </p>
+
+                </header>
+
+
+                <div class="social-grid">
+
+                    <div class="social-item">
+                        🧢
+                    </div>
+
+                    <div class="social-item">
+                        🧢
+                    </div>
+
+                    <div class="social-item">
+                        🧢
+                    </div>
+
+                    <div class="social-item">
+                        🧢
+                    </div>
+
+                    <div class="social-item">
+                        🧢
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEWSLETTER -->
+
+        <section class="newsletter">
+
+            <div class="contenedor newsletter-inner">
+
+                <div class="newsletter-title">
+
+                    <span class="newsletter-icon">
+                        ✉
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Únete a nuestra comunidad
+                        </h2>
+
+                        <p>
+                            Recibe ofertas exclusivas y novedades.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form
+                    class="newsletter-form"
+                    id="newsletterForm">
+
+                    <input
+                        id="newsletterEmail"
+                        type="email"
+                        placeholder="Tu correo electrónico"
+                        aria-label="Correo electrónico"
+                        required>
+
+                    <button type="submit">
+                        Suscribirme →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

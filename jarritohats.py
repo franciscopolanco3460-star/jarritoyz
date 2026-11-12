@@ -73,10 +73,14 @@ def homee_admin():
 @jarritohatsApp.route('/home_user', methods=['GET', 'POST'])
 @login_required
 def homee_user():
-    if current_user.perfil == 'A':
-        return render_template('user.html')
+    if current_user.perfil == 'U':
+        selProducto = db.connection.cursor()
+        selProducto.execute('SELECT = FROM prodcuto')
+        p = selProducto.fetchall()
+        selProducto.close()
+        return render_template('user.html', prodcuto=p)
     else:
-        return render_template('home')
+        return render_template('user.html')
 
     
     
