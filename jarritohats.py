@@ -5,11 +5,14 @@ from config import config
 from models.entities.User import User
 from models.ModelUser import ModelUser
 from werkzeug.security import generate_password_hash
+from flask_mail import Mail, Message
 
 jarritohatsApp = Flask(__name__)
 jarritohatsApp.config.from_object(config['development'])
 db             = MySQL(jarritohatsApp)
 adminUsuarios  = LoginManager(jarritohatsApp)
+Mail           =Mail(jarritohatsApp)
+jarritohatsApp.config.from_object(config['mail'])
 
 
 @adminUsuarios.user_loader
@@ -22,18 +25,27 @@ def home():
 
 @jarritohatsApp.route('/signup', methods=['GET', 'POST'])
 def signup():
-    if request.method == 'POST':
-        nombre = request.form['nombre']
-        correo = request.form['correo']
-        clave  = request.form['clave']
-        claveCifrada = generate_password_hash(clave)
-        regUsuario = db.connection.cursor()
-        regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
-        db.connection.commit()
-        return render_template('home.html')
+        if request.method == 'POST':
+            nombre = request.form['nombre']
+            correo = request.form['correo']
+            clave  = request.form['clave']
+            claveCifrada = generate_password_hash(clave)
+            regUsuario = db.connection.cursor()
+            try:
+                regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
+                db.connection.commit()
+            except:
+                flash('correo ya registrado')
+                return redirect(request.url)
+            usuario= User(0, None, correo, clave, None)
+            usuarioAutenticado=ModelUser.signin(db,usuario)
+            login_user(usuarioAutenticado)
+            msg = Message
+                
+            return render_template('home.html')
 
-    else:
-        return render_template('home.html') 
+        else:
+         return render_template('home.html') 
     
 @jarritohatsApp.route('/signin', methods=['GET', 'POST'])
 def signin():
