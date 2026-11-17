@@ -9,10 +9,11 @@ from flask_mail import Mail, Message
 
 jarritohatsApp = Flask(__name__)
 jarritohatsApp.config.from_object(config['development'])
+jarritohatsApp.config.from_object(config['mail'])
 db             = MySQL(jarritohatsApp)
 adminUsuarios  = LoginManager(jarritohatsApp)
 Mail           =Mail(jarritohatsApp)
-jarritohatsApp.config.from_object(config['mail'])
+
 
 
 @adminUsuarios.user_loader
@@ -40,9 +41,11 @@ def signup():
             usuario= User(0, None, correo, clave, None)
             usuarioAutenticado=ModelUser.signin(db,usuario)
             login_user(usuarioAutenticado)
-            msg = Message
+            msg = Message(subject='Bienvenido al mundo de las gorras', recipients=[correo])
+            msg.html = render_template('user_mail.html', nombre_cliente=nombre)
+            mail.send(msg)
                 
-            return render_template('home.html')
+            return render_template('home_user.html')
 
         else:
          return render_template('home.html') 
