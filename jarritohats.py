@@ -81,7 +81,7 @@ def signout():
 @login_required
 def homee_admin():
     if current_user.perfil == 'A':
-        return render_template('admin.html')
+        return render_template('home_admin.html')
     else:
         return render_template('home')
      
