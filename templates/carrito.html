@@ -9,19 +9,18 @@
     <tr><th colspan="4">Carrito</th></tr>
     <tr>
       <th scope="col">id</th>
-      <th scope="col">idproducto</th>
-      <th scope="col">idpedido</th>
-      <th scope="col">idcontiene</th>
+      <th scope="col">producto</th>
+      <th scope="col">precio</th>
       <th scope="col">cantidad</th>
-      <th scope="col">preciounitario</th>
       <th scope="col">subtotal</th>
-      <th>
+      <th scope="col" colspan="2">
         <!-- Button insert -->
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-        Launch demo modal
+        Agregar Articulo
         </button>
       </th>
     </tr>
+
 
 
 <!-- Modal insert -->
@@ -44,7 +43,6 @@
     </select> 
     <label for="cantidad">cantidad</label> 
     <input type="number"name ="cantidad" id="camtidad">  
-    
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -54,14 +52,24 @@
     </div>
   </div>
 </div>
+
   </thead>
   <tbody>
+    {% for c in carrito %}
     <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
+      <th scope="row">{{p[0]}}</th>
+      <td>{{p[1]}}</td>
+      <td>{{'%,2f'|fromat(p[2])}}</td>
+      <td>{{p[3]}}</td>
+      <td>{{'%,2f'|fromat(p[4])}}</td>
+      <td>Boton Editar</td>
+      <td>Boton Eliminar</td>
     </tr>
+    {% else %}
+    <tr>
+        <td colspan="6">NO hay Articulos En el Carrito </td>
+    </tr>
+    {% endfor %}
   </tbody>
 </table>
     </div>

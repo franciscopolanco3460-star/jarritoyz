@@ -161,5 +161,13 @@ def sProducto():
         selProducto.close()
         return render_template('producto.html', prodcuto=p)
 
-        if __name__ == '__main__':
-                jarritohatsApp.run(port=5000)
+@jarritohatsApp.route('/carrito_admin')
+@login_required
+def carrito_admin():
+    selCarrito = db.connection.cursor()
+    selCarrito.execute("SELEC = FROM producto" )
+    p = selCarrito.fetchall()
+    selCarrito.execute("""SELECT c.""")
+
+if __name__ == '__main__':
+    jarritohatsApp.run(port=5000)
