@@ -167,7 +167,16 @@ def carrito_admin():
     selCarrito = db.connection.cursor()
     selCarrito.execute("SELEC = FROM producto" )
     p = selCarrito.fetchall()
-    selCarrito.execute("""SELECT c.""")
+    selCarrito.execute("""SELECT c.idcontiene, c.idproducto, p.nombre, p.precio, p.idproducto,
+    c.preciounitario, c.cantidad, c.subtotal, c.idusuario, u.idusuario, u.nombre FROM contiene AS c JOIN producto AS p
+    ON c.idproducto=p.idproducto JOIN usuario AS u ON c.idusuario = u.idusuario WHERE c.idusuario = %s AND c.idcontiene IS NULL""",
+    (current_user.id))
+    c = selCarrito.fetchall()
+    selCarrito.execute("SELECT * FROM usuario WHERE perfil = 'U'ORDER BY nombre")
+    u = selCarrito.fetchall()
+    selCarrito.close()
+    return render_template('carrito.html' productos = p, carrito = c, usuarios = u)
+
 
 if __name__ == '__main__':
     jarritohatsApp.run(port=5000)
