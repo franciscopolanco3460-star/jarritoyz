@@ -8,7 +8,7 @@ class DevelopmentConfig(Config):
     MYSQL_PASSWORD  = 'mysql'
     MYSQL_DB        = 'jarritohats'
 
-class MailConfig(config):   
+class MailConfig(Config):   
     MAIL_SERVER    = 'smtp.gmail.com'
     MAIL_PORT      = 587
     MAIL_USE_TLS   = True
@@ -18,7 +18,8 @@ class MailConfig(config):
     MAIL_ASCII_ATTACHMENTS = True
 
 config = {
-    'development':DevelopmentConfig
+    'development':DevelopmentConfig,
+    'mail':MailConfig
 }
 
 

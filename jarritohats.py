@@ -1,4 +1,5 @@
 from flask import Flask, render_template, url_for, request, redirect, flash
+import flask
 from flask_mysqldb import MySQL
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from config import config
@@ -8,11 +9,11 @@ from werkzeug.security import generate_password_hash
 from flask_mail import Mail, Message
 
 jarritohatsApp = Flask(__name__)
+adminUsuarios  = LoginManager(jarritohatsApp)
 jarritohatsApp.config.from_object(config['development'])
 jarritohatsApp.config.from_object(config['mail'])
 db             = MySQL(jarritohatsApp)
-adminUsuarios  = LoginManager(jarritohatsApp)
-Mail           =Mail(jarritohatsApp)
+mail           =Mail(jarritohatsApp)
 
 
 
@@ -163,20 +164,27 @@ def sProducto():
 
 @jarritohatsApp.route('/carrito_admin')
 @login_required
-def carrito_admin():
+def sCarrito_admin():
     selCarrito = db.connection.cursor()
     selCarrito.execute("SELEC = FROM producto" )
     p = selCarrito.fetchall()
-    selCarrito.execute("""SELECT c.idcontiene, c.idproducto, p.nombre, p.precio, p.idproducto,
-    c.preciounitario, c.cantidad, c.subtotal, c.idusuario, u.idusuario, u.nombre FROM contiene AS c JOIN producto AS p
-    ON c.idproducto=p.idproducto JOIN usuario AS u ON c.idusuario = u.idusuario WHERE c.idusuario = %s AND c.idcontiene IS NULL""",
+    selCarrito.execute("""SELECT c.idcontiene, c.idproducto, p.nombre,
+    c.preciounitario, c.cantidad, c.subtotal FROM contiene AS c JOIN producto AS p
+    ON p.idproducto = c.idproducto WHERE c.idusuario = %s AND c.idcontiene IS NULL""",
     (current_user.id))
     c = selCarrito.fetchall()
     selCarrito.execute("SELECT * FROM usuario WHERE perfil = 'U'ORDER BY nombre")
     u = selCarrito.fetchall()
     selCarrito.close()
-    return render_template('carrito.html' productos = p, carrito = c, usuarios = u)
+    return render_template('carrito.html', productos=p, carrito=c, usuarios=u)
 
-
+@jarritohatsApp.route('/home_admin', methods=['GET', 'POST'])
+@login_required
+def homee_admin():
+    if current_user.perfil == 'A':
+        return render_template('home_admin.html')
+    else:
+        return render_template('home')
+    
 if __name__ == '__main__':
     jarritohatsApp.run(port=5000)
