@@ -27,31 +27,19 @@ def home():
 
 @jarritohatsApp.route('/signup', methods=['GET', 'POST'])
 def signup():
-        if request.method == 'POST':
-            nombre = request.form['nombre']
-            correo = request.form['correo']
-            clave  = request.form['clave']
-            claveCifrada = generate_password_hash(clave)
-            regUsuario = db.connection.cursor()
-            try:
-                regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s, %s, %s)", (nombre, correo, claveCifrada))
-                db.connection.commit()
-            except:
-                flash('correo ya registrado')
-                return redirect(request.url)
-            usuario= User(0, None, correo, clave, None)
-            usuarioAutenticado=ModelUser.signin(db,usuario)
-            login_user(usuarioAutenticado)
-            msg = Message(subject='Bienvenido al mundo de las gorras', recipients=[correo])
-            msg.html = render_template('user_mail.html', nombre_cliente=nombre)
-            mail.send(msg)
-                
-            return render_template('home_user.html')
+    if request.method == 'POST':
+        nombre = request.form['nombre']
+        correo = request.form['correo']
+        clave  = request.form['clave']
+        claveCifrada = generate_password_hash(clave)
+        regUsuario = db.connection.cursor()
+        regUsuario.execute("INSERT INTO usuario (nombre, correo, clave) VALUES (%s,%s,%s)", (nombre,correo,claveCifrada))
+        db.connection.commit()
+        return render_template('home.html')
+    else:
+        return render_template('signup.html')
 
-        else:
-         return render_template('home.html') 
-    
-@jarritohatsApp.route('/signin', methods=['GET', 'POST'])
+@jarritohatsApp.route('/signin', methods = ['GET', 'POST'])
 def signin():
     if request.method == 'POST':
         usuario = User(0, None, request.form['correo'], request.form['clave'], None)
@@ -64,13 +52,14 @@ def signin():
                 else:
                     return render_template('user.html')
             else:
-                flash('Contraseña incorrecta')
+                flash('contraseña incorrecta')
                 return render_template('home.html')
         else:
-            flash('Usuario inexistente')
+            flash('usuario no encontrado')
             return render_template('home.html')
+
     else:
-        return render_template('home.html')
+        return redirect(url_for)
 
 @jarritohatsApp.route('/signout', methods=['GET', 'POST'])
 def signout(): 
@@ -80,7 +69,7 @@ def signout():
 
 @jarritohatsApp.route('/home_admin', methods=['GET', 'POST'])
 @login_required
-def homee_admin():
+def home_admin():
     if current_user.perfil == 'A':
         return render_template('home_admin.html')
     else:
@@ -142,7 +131,7 @@ def uUsuario(id):
 
 @jarritohatsApp.route('/dUsuario/<int:id>', methods=['GET', 'POST'])
 @login_required
-def uUsuario(id): 
+def dUsuario(id): 
         if request.method == 'POST':
             delUsuario=db.connection.cursor()
             delUsuario.execute("DELETE FROM usuario WHERE id=%s",(id,))

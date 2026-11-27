@@ -3,7 +3,7 @@ from flask_login import UserMixin
 
 class User(UserMixin):
     @classmethod
-    def __init__(self, id ,nombre, correo, clave, perfil)-> None:
+    def __init__(self, id, nombre, correo, clave,perfil)-> None:
         self.id             =id
         self.nombre         =nombre
         self.correo         =correo
@@ -12,4 +12,4 @@ class User(UserMixin):
 
     @classmethod
     def validarClave(self, claveCifrada, clave):
-        return check_password_hash(claveCifrada, clave)
+        return check_password_hash(claveCifrada,clave)
