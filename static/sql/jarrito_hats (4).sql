@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 24-11-2026 a las 22:05:21
+-- Tiempo de generación: 30-11-2026 a las 20:03:00
 -- Versión del servidor: 8.0.43
 -- Versión de PHP: 7.4.9
 
@@ -169,6 +169,14 @@ CREATE TABLE `usuario` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 --
+-- Volcado de datos para la tabla `usuario`
+--
+
+INSERT INTO `usuario` (`id`, `nombre`, `correo`, `clave`, `perfil`) VALUES
+(2, 'jarrito', 'francisco.polanco3460@alumnos.udg.mx', 'scrypt:32768:8:1$vyswkq5JL7y4I389$271326f27da54567e2802f8bebe5a122cb6e6e07e367b98fe558915cc884a2ef84ec8dd5f3c24f31a50ffbc1bce429e8d4a74f4359c8c0091f75ddc08836a8d8', 'A'),
+(3, 'justino', 'justino@gmail.com', 'scrypt:32768:8:1$GQ5DTBaLdcJIAl36$448f36c4534ac1d237597ce5fe465d22af089d315b311a10bd2aef6df25efee6a5d8d02f2d5da5182515a2c17ad671973445b73294946ce2188b74e72f367b22', 'U');
+
+--
 -- Índices para tablas volcadas
 --
 
@@ -223,23 +231,7 @@ ALTER TABLE `usuario`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
-
---
--- Restricciones para tablas volcadas
---
-
---
--- Filtros para la tabla `contiene`
---
-ALTER TABLE `contiene`
-  ADD CONSTRAINT `contiene_ibfk_1` FOREIGN KEY (`idcontiene`) REFERENCES `usuario` (`id`) ON UPDATE CASCADE;
-
---
--- Filtros para la tabla `usuario`
---
-ALTER TABLE `usuario`
-  ADD CONSTRAINT `usuario_ibfk_1` FOREIGN KEY (`id`) REFERENCES `contiene` (`idcontiene`) ON UPDATE CASCADE;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

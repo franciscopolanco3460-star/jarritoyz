@@ -82,8 +82,17 @@ def home_user():
     else:
         return render_template('user.html')
 
+@jarritohatsApp.route('/sUsuario', methods=['GET', 'POST'])
+@login_required
+def sUsuario():
+    selUsuario = db.connection.cursor()
+    selUsuario.execute("SELECT * FROM usuario")
+    u = selUsuario.fetchall()
+    selUsuario.close()
+    return render_template('users.html', usuarios=u)
+
 @jarritohatsApp.route('/iUsuario', methods=['GET', 'POST'])
-def Usuario(): 
+def iUsuario(): 
     if request.method == 'POST':
         nombre = request.form['nombre']
         correo = request.form['correo']
@@ -139,21 +148,6 @@ def sProducto():
         selProducto.close()
         return render_template('producto.html', prodcuto=p)
 
-@jarritohatsApp.route('/carrito_admin')
-@login_required
-def sCarrito_admin():
-    selCarrito = db.connection.cursor()
-    selCarrito.execute("SELEC = FROM producto" )
-    p = selCarrito.fetchall()
-    selCarrito.execute("""SELECT c.idcontiene, c.idproducto, p.nombre,
-    c.preciounitario, c.cantidad, c.subtotal FROM contiene AS c JOIN producto AS p
-    ON p.idproducto = c.idproducto WHERE c.idusuario = %s AND c.idcontiene IS NULL""",
-    (current_user.id,))
-    c = selCarrito.fetchall()
-    selCarrito.execute("SELECT * FROM usuario WHERE perfil = 'U'ORDER BY nombre")
-    u = selCarrito.fetchall()
-    selCarrito.close()
-    return render_template('carrito.html', productos=p, carrito=c, usuarios=u)
 
 @jarritohatsApp.route('/home_admin', methods=['GET', 'POST'])
 @login_required

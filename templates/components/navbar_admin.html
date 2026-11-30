@@ -69,20 +69,7 @@
             <!-- ACCIONES -->
 
             <div class="header-actions">
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            operaciones
-            </a>
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="{{url_form('sUsuario')}}">Usuarios</a></li>
-                    <li><a class="dropdown-item" href="{{url_form('sProducto')}}">Productos</a></li>
-                    <li><a class="dropdown-item" href="{{url_form('sCarrito_admin')}}">Carrito</a></li>
-                    <li><a class="dropdown-item" href="{{url_form('sPedidos')}}">Pedidos</a></li>
-                    <li><a class="dropdown-item" href="#">Gorra</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="#">Gorras</a></li>
-                </ul>
-        </li>
+       
 
                 <a
                     class="header-action"
@@ -160,14 +147,16 @@
 
                 <a
                     class="nav-link"
-                    href="#como-comprar">
-                    Cómo comprar
+                    href="{{url_for('sProducto')}}">
+                    productos
                 </a>
 
                 <a
                     class="nav-link"
-                    href="#contacto">
-                    Contacto
+                    href="{{url_for('sUsuario')}}">
+                    Usuarios
+
+            
                 </a>
 
             </div>

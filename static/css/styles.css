@@ -2303,3 +2303,94 @@
     border-color: var(--color-secundario);
     box-shadow: 0 0 0 4px rgba(18,130,162,.1);
 }
+/* =========================================================
+   MODAL USUARIO (Bootstrap + styles.css)
+   Pega esto AL FINAL de styles.css (o cárgalo después de él).
+   Bootstrap debe cargarse ANTES que styles.css.
+========================================================== */
+
+/* Tu .modal global (display:none, fondo oscuro, z-index 3000) choca con
+   Bootstrap: aquí se neutraliza para que solo use el backdrop de Bootstrap */
+.modal.modal-usuario {
+    padding: 0;
+    background: transparent;
+    z-index: 1055;
+}
+
+.modal-usuario .modal-content {
+    border: none;
+    border-top: 5px solid var(--color-fondo);
+    border-radius: 16px;
+    background: var(--blanco);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .3);
+    overflow: hidden;
+}
+
+.modal-usuario .modal-header {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 28px 35px 0;
+    border: none;
+}
+
+.modal-usuario .modal-title {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--negro);
+}
+
+.modal-usuario .modal-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.modal-usuario .modal-close {
+    flex-shrink: 0;
+    margin: 0;
+    transition: var(--transicion);
+}
+
+.modal-usuario .modal-close:hover {
+    background: var(--color-acento);
+    color: var(--color-secundario);
+}
+
+.modal-usuario .modal-body {
+    padding: 25px 35px 8px;
+}
+
+.modal-usuario .modal-footer {
+    padding: 10px 35px 30px;
+    border: none;
+    gap: 10px;
+}
+
+.modal-usuario .modal-footer .btn {
+    margin: 0;
+}
+
+/* Inputs y select ya heredan .form-group de styles.css;
+   solo se refuerza el estado inválido */
+.modal-usuario .form-group input:user-invalid,
+.modal-usuario .form-group select:user-invalid {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 4px rgba(238, 63, 80, .1);
+}
+
+/* Evita que el hover/active de Bootstrap pise tus botones */
+.btn-primary:active,
+.btn-primary:focus-visible {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    border-color: transparent;
+}
+
+@media (max-width: 560px) {
+    .modal-usuario .modal-header { padding: 24px 22px 0; }
+    .modal-usuario .modal-body   { padding: 20px 22px 5px; }
+    .modal-usuario .modal-footer { padding: 10px 22px 24px; }
+    .modal-usuario .modal-footer .btn { flex: 1; }
+}

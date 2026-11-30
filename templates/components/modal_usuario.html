@@ -1,0 +1,58 @@
+<!-- Botón que abre la modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUsuario">
+  + Nuevo usuario
+</button>
+
+<!-- Modal: insertar usuario -->
+<div class="modal fade modal-usuario" id="modalUsuario" tabindex="-1" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalUsuarioLabel">Nuevo usuario</h2>
+          <p class="modal-subtitle">Completa los datos para registrar una cuenta.</p>
+        </div>
+        <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- El form agrupa modal-body y modal-footer -->
+      <!-- Cambia action por tu ruta de Flask, ej: action="{{ url_for('usuario_insertar') }}" -->
+      <form action="/usuarios/insertar" method="POST" autocomplete="off">
+
+        <div class="modal-body">
+          <!-- id es AUTO_INCREMENT: no lleva input -->
+
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" maxlength="150" placeholder="Nombre completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" maxlength="150" placeholder="correo@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="clave">Clave</label>
+            <input type="password" id="clave" name="clave" maxlength="200" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil">Perfil</label>
+            <select id="perfil" name="perfil" required>
+              <option value="U" selected>U — Usuario</option>
+              <option value="A">A — Administrador</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar usuario</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

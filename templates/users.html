@@ -13,76 +13,67 @@
       <th scope="col">Correo</th>
       <th scope="col">Clave</th>
       <th scope="col">Perfil</th>
-      <th scope="col" colspan="2">BotonAgregar</th>
+      <th scope="col" colspan="2"> 
+        <!-- Botón que abre la modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalUsuario">
+  + Nuevo usuario
+</button>
+      </th>
     </tr>
    
-     <!-- Button Insert -->
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#insertModal">
-        <i class="fa-solid fa-skull fa-lg" style="color: rgb(0, 142, 255);"></i>
-        </button>
-
-<!-- Modal insert-->
-<div class="modal fade" id="insertModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+    
+  <!-- Modal: insertar usuario -->
+<div class="modal fade modal-usuario" id="modalUsuario" tabindex="-1" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div>
+          <h2 class="modal-title" id="modalUsuarioLabel">Nuevo usuario</h2>
+          <p class="modal-subtitle">Completa los datos para registrar una cuenta.</p>
+        </div>
+        <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar">✕</button>
       </div>
-       <form action="{{url_for('iUsuario')}}" method="post">
-      <div class="modal-body">
-       
-          
+      
+      <form action="{{url_for('iUsuario')}}" method="POST" autocomplete="off">
+
+        <div class="modal-body">
+          <!-- id es AUTO_INCREMENT: no lleva input -->
+
           <div class="form-group">
-                    <label for="registerName">
-                        Nombre
-                    </label>
-                    <input
-                        type="text"
-                        name="nombre"
-                        id="registerName"
-                        required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="registerEmail">
-                        Correo electrónico
-                    </label>
-                    <input
-                        type="email"
-                        name="correo"
-                        id="registerEmail"
-                        required>
-                </div>
-                   <div class="form-group">
-                    <label for="registerPassword">
-                        Contraseña
-                    </label>
-                    <input
-                        type="password"
-                        name="clave"
-                        id="registerPassword"
-                        minlength="6"
-                        required>
-                </div>
-                   <div class="form-group">
-                    <label for="registerPerfil">Perfil</label>
-                      <select class="form-select" name="perfil" aria-label="Default select example">
-                        <option selected>Selecciona un perfil</option>
-                        <option value="1">Usuario</option>
-                        <option value="2">Administrador</option>
-                        <option value="3">Three</option>
-                      </select>
-                </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div>
-       </form>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" maxlength="150" placeholder="Nombre completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" name="correo" maxlength="150" placeholder="correo@ejemplo.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="clave">Clave</label>
+            <input type="password" id="clave" name="clave" maxlength="200" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil">Perfil</label>
+            <select id="perfil" name="perfil" required>
+              <option value="U" selected>U — Usuario</option>
+              <option value="A">A — Administrador</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar usuario</button>
+        </div>
+
+      </form>
     </div>
   </div>
 </div>
+
   </thead>
   <tbody>
     {% for u in usuarios %}
@@ -90,7 +81,7 @@
       <th scope="row">{{u[0]}}</th>
       <td>{{u[1]}}</td>
       <td>{{u[2]}}</td>
-      <td>{{u[3] slice(1, 10)}}</td>
+      <td>{{u[3] | slice(1, 10)}}</td>
       <td>{{u[4]}}</td>
       <td><!-- Button update -->
       <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#UpdateModal{{u[0]}}">
@@ -114,7 +105,7 @@
         <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-     <form action="{{url_for('uUsuario',id=u(0))}}" method="post">
+     <form action="{{url_for('uUsuario',id=u[0])}}" method="post">
       <div class="modal-body">
        
           
@@ -181,7 +172,7 @@
         <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <form action="{{url_for('dUsuario'id=u[0])}}" method="post">
+      <form action="{{url_for('dUsuario',id=u[0])}}" method="post">
       <div class="modal-body">
         <p><i class="fa-solid fa-circle-exclamation fa-2xl" style="color: rgb(255, 0, 0);"></i>
           Seguro que deseas eliminar al usuario: {{u[1]}}</p>
