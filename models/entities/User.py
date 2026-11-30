@@ -1,14 +1,14 @@
-from werkzeug.security import check_password_hash
 from flask_login import UserMixin
+from werkzeug.security import check_password_hash
 
 class User(UserMixin):
     @classmethod
     def __init__(self, id, nombre, correo, clave,perfil)-> None:
-        self.id             =id
-        self.nombre         =nombre
-        self.correo         =correo
-        self.clave          =clave
-        self.perfil         =perfil
+        self.id       =id
+        self.nombre   =nombre
+        self.correo   =correo
+        self.clave    =clave
+        self.perfil   =perfil
 
     @classmethod
     def validarClave(self, claveCifrada, clave):

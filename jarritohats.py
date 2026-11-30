@@ -1,21 +1,18 @@
 from flask import Flask, render_template, url_for, request, redirect, flash
-import flask
 from flask_mysqldb import MySQL
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 from config import config
 from models.entities.User import User
 from models.ModelUser import ModelUser
 from werkzeug.security import generate_password_hash
-from flask_mail import Mail, Message
+from flask_mail import Mail
 
 jarritohatsApp = Flask(__name__)
 adminUsuarios  = LoginManager(jarritohatsApp)
 jarritohatsApp.config.from_object(config['development'])
 jarritohatsApp.config.from_object(config['mail'])
-db             = MySQL(jarritohatsApp)
-mail           =Mail(jarritohatsApp)
-
-
+db = MySQL(jarritohatsApp)
+mail = Mail(jarritohatsApp)
 
 @adminUsuarios.user_loader
 def agregarUsuario(id):
@@ -48,18 +45,16 @@ def signin():
             if usuarioAutenticado.clave:
                 login_user(usuarioAutenticado)
                 if usuarioAutenticado.perfil == 'A':
-                    return render_template('admin.html')
+                   if usuarioAutenticado.perfil == 'A':
+                    return redirect(url_for('home_admin'))
                 else:
-                    return render_template('user.html')
+                    return redirect(url_for('home_user'))
             else:
-                flash('contraseña incorrecta')
-                return render_template('home.html')
+                flash('Contraseña incorrecta')
+                return redirect(url_for('home'))
         else:
-            flash('usuario no encontrado')
-            return render_template('home.html')
-
-    else:
-        return redirect(url_for)
+            flash('Usuario inexistente')
+            return redirect(url_for('home'))
 
 @jarritohatsApp.route('/signout', methods=['GET', 'POST'])
 def signout(): 
@@ -73,26 +68,19 @@ def home_admin():
     if current_user.perfil == 'A':
         return render_template('home_admin.html')
     else:
-        return render_template('home')
+        return redirect(url_for('home'))
      
 @jarritohatsApp.route('/home_user', methods=['GET', 'POST'])
 @login_required
-def homee_user():
+def home_user():
     if current_user.perfil == 'U':
         selProducto = db.connection.cursor()
-        selProducto.execute('SELECT = FROM prodcuto')
+        selProducto.execute("SELECT * FROM producto")
         p = selProducto.fetchall()
         selProducto.close()
-        return render_template('user.html', prodcuto=p)
+        return render_template('user.html', producto=p)
     else:
         return render_template('user.html')
-
-    
-    
-@jarritohatsApp.route('/sGorra', methods=['GET', 'POST'])
-@login_required
-def sGorra():
-    return render_template('Gorra.html', gorras=g)
 
 @jarritohatsApp.route('/iUsuario', methods=['GET', 'POST'])
 def Usuario(): 
@@ -160,7 +148,7 @@ def sCarrito_admin():
     selCarrito.execute("""SELECT c.idcontiene, c.idproducto, p.nombre,
     c.preciounitario, c.cantidad, c.subtotal FROM contiene AS c JOIN producto AS p
     ON p.idproducto = c.idproducto WHERE c.idusuario = %s AND c.idcontiene IS NULL""",
-    (current_user.id))
+    (current_user.id,))
     c = selCarrito.fetchall()
     selCarrito.execute("SELECT * FROM usuario WHERE perfil = 'U'ORDER BY nombre")
     u = selCarrito.fetchall()
