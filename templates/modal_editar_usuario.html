@@ -1,0 +1,62 @@
+<!-- Úsalo dentro del ciclo que recorre los usuarios: {% for u in usuarios %} ... {% endfor %}
+     Índices de u: 0=id, 1=nombre, 2=correo, 3=clave, 4=perfil -->
+
+<!-- Botón que abre la modal (uno por usuario) -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario{{u[0]}}">
+  Editar
+</button>
+
+<!-- Modal: editar usuario -->
+<div class="modal fade modal-usuario" id="modalEditarUsuario{{u[0]}}" tabindex="-1" aria-labelledby="modalEditarUsuarioLabel{{u[0]}}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalEditarUsuarioLabel{{u[0]}}">Editar usuario</h2>
+          <p class="modal-subtitle">Modifica los datos y guarda los cambios.</p>
+        </div>
+        <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- El form agrupa modal-body y modal-footer -->
+      <!-- Cambia action por tu ruta de Flask, ej: action="{{ url_for('usuario_editar') }}" -->
+      <form action="/usuarios/editar" method="POST" autocomplete="off">
+
+        <div class="modal-body">
+          <input type="hidden" name="id" value="{{u[0]}}">
+
+          <div class="form-group">
+            <label for="nombre{{u[0]}}">Nombre</label>
+            <input type="text" id="nombre{{u[0]}}" name="nombre" maxlength="150" value="{{u[1]}}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="correo{{u[0]}}">Correo</label>
+            <input type="email" id="correo{{u[0]}}" name="correo" maxlength="150" value="{{u[2]}}" required>
+          </div>
+
+          <!-- u[3] es el hash: no se muestra. Vacío = conservar la clave actual -->
+          <div class="form-group">
+            <label for="clave{{u[0]}}">Clave</label>
+            <input type="password" id="clave{{u[0]}}" name="clave" maxlength="200" placeholder="Dejar vacío para conservar la actual">
+          </div>
+
+          <div class="form-group">
+            <label for="perfil{{u[0]}}">Perfil</label>
+            <select id="perfil{{u[0]}}" name="perfil" required>
+              <option value="U" {% if u[4] == 'U' %}selected{% endif %}>U — Usuario</option>
+              <option value="A" {% if u[4] == 'A' %}selected{% endif %}>A — Administrador</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

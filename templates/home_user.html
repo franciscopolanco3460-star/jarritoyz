@@ -3,29 +3,19 @@
 {% block contenido %}
 
 <div class="container">
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-
-        {% for p in productos %}
-    <div class="col">
-        <div class="card h-100">
-        <img src="/static/img/{{p[8]}}" class="card-img-top" alt="...">
-        <div class="card-body">
-        <h5 class="card-title">{{p[1]}}</h5>
-        <p class="card-text">{{p[2]}}</p>
-        <h3>${{p[4]}}</h3>
-        </div>
-     </div>
-    </div>
-        {% endfor %}
-
-    <div class="card h-100">
-      <img src="..." class="card-img-top" alt="...">
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for p in prodcutos %}
+  <div class="col">
+    <div class="card">
+      <img src="/static/img/{{u[8]}}" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Card title</h5>
-        <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+        <h5 class="card-title">{{u[1]}}</h5>
+        <p class="card-text">{{u[2]}}</p>
+        <p class="card-text">{{u[3]}}</p>
       </div>
     </div>
   </div>
+ {% endfor %}
 </div>
 </div>
 
@@ -394,13 +384,13 @@
                     <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Gorra anterior">‹</button>
 
                     <div class="hat-track" id="hatTrack">
-
+                        {% for p in productos %}
                         <article class="hat-slide">
-                            <a href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer" class="hat-image-link">
+                           
                                 <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" alt="New Era New York Yankees Black on Black 59FIFTY" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era</small></div>
+                                    <span class="badge badge-new">{{p[1]}}</span>
+                                    <img src="/static/img/{{p[8]}}">
+                                    <div class="hat-fallback">🧢<small>{{p[2]}}</small></div>
                                 </div>
                             </a>
                             <div class="hat-info">
@@ -410,86 +400,7 @@
                                 <a class="add-cart hat-buy" href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer">Ver producto →</a>
                             </div>
                         </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" alt="New Era México M 9FORTY A-Frame Snapback Verde" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era México</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>México M 9FORTY A-Frame Snapback Verde</h3>
-                                <div class="price-row"><span class="price">$559.30 MXN</span><span class="old-price">$799</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer">Ver producto →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/mlb" alt="Selección de gorras New Era MLB" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era MLB</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>Colección MLB</h3>
-                                <div class="price-row"><span class="price">Desde $999 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer">Ver colección →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-sale">Rude</span>
-                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings Crystal Black" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">Rude Awakenings</span>
-                                <h3>Rude Awakenings Crystal Black</h3>
-                                <div class="price-row"><span class="price">$2,099 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer">Ver producto →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-sale">Rude</span>
-                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings colección" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">Rude Awakenings</span>
-                                <h3>Selección Rude Awakenings</h3>
-                                <div class="price-row"><span class="price">Desde $1,599 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer">Ver colección →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/gorras-de-beisbol" alt="Gorras de béisbol New Era" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era Baseball</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>Selección de gorras de béisbol</h3>
-                                <div class="price-row"><span class="price">Desde $559 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer">Explorar →</a>
-                            </div>
-                        </article>
+                        {% endfor %}
 
                     </div>
 

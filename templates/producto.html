@@ -1,739 +1,189 @@
 {% extends 'layout.html' %}
-{% block titulo %} Jarrito_Hats | Estilo que se lleva {%  endblock %}
+{% block titulo %} Jarrito_Hats | Productos {% endblock %}
 {% block contenido %}
 
+<div class="container my-4">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th scope="col">id</th>
+        <th scope="col">Imagen</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Categoría</th>
+        <th scope="col">Precio</th>
+        <th scope="col">Color</th>
+        <th scope="col">Talla</th>
+        <th scope="col">Stock</th>
+        <th scope="col" colspan="2">
+          <!-- Botón que abre la modal de insertar -->
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalProducto">
+            + Nuevo producto
+          </button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <th scope="row">{{p[0]}}</th>
+        <td><img src="/static/img/{{p[8]}}" alt="{{p[1]}}" style="width:60px; height:60px; object-fit:cover;"></td>
+        <td>{{p[1]}}</td>
+        <td>{{p[3]}}</td>
+        <td>${{p[4]}}</td>
+        <td>{{p[5]}}</td>
+        <td>{{p[6]}}</td>
+        <td>{{p[7]}}</td>
+        <td>
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEditarProducto{{p[0]}}">
+            Editar
+          </button>
+        </td>
+        <td>
+          <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteProducto{{p[0]}}">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 
-
-
-
-
-        <!-- BENEFICIOS -->
-
-        <section
-            class="benefits"
-            aria-label="Beneficios de compra">
-
-            <div class="contenedor benefits-grid">
-
-                <div class="container">
-                    <!-- Button insert modal -->
-<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
- <i class="fa-solid fa-circle-plus fa-2xl" style="color: rgb(0, 0, 0);"></i>Nuevo 
-</button>
-
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+<!-- Modal: insertar producto -->
+<div class="modal fade modal-usuario" id="modalProducto" tabindex="-1" aria-labelledby="modalProductoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Agregar producto</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div>
+          <h2 class="modal-title" id="modalProductoLabel">Nuevo producto</h2>
+          <p class="modal-subtitle">Completa los datos para registrar una gorra.</p>
+        </div>
+        <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar">✕</button>
       </div>
 
-      <form id="formProducto" action="#" method="post" enctype="multipart/form-data">
+      <form action="{{url_for('iProducto')}}" method="POST" enctype="multipart/form-data" autocomplete="off">
         <div class="modal-body">
-
+          <!-- idproducto es AUTO_INCREMENT: no lleva input -->
           <div class="form-group">
             <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Nombre del producto" required>
+            <input type="text" id="nombre" name="nombre" maxlength="50" placeholder="Nombre del producto" required>
           </div>
-
           <div class="form-group">
             <label for="descripcion">Descripción</label>
-            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Describe el producto" required></textarea>
+            <input type="text" id="descripcion" name="descripcion" maxlength="150" placeholder="Describe el producto" required>
           </div>
-
           <div class="form-group">
             <label for="categoria">Categoría</label>
-            <select id="categoria" name="categoria" required>
-              <option value="" selected disabled>Selecciona una categoría</option>
-              <option value="snapback">Snapback</option>
-              <option value="trucker">Trucker</option>
-              <option value="dad-hat">Dad hat</option>
-              <option value="beisbolera">Beisbolera</option>
-            </select>
+            <input type="text" id="categoria" name="categoria" maxlength="60" placeholder="Ej. Gorra Snapback" required>
           </div>
-
           <div class="form-group">
             <label for="precio">Precio</label>
             <input type="number" id="precio" name="precio" min="0" step="0.01" placeholder="0.00" required>
           </div>
-
           <div class="form-group">
             <label for="color">Color</label>
-            <input type="text" id="color" name="color" placeholder="Ej. Negro" required>
+            <input type="text" id="color" name="color" maxlength="50" placeholder="Ej. Negro" required>
           </div>
-
           <div class="form-group">
             <label for="talla">Talla</label>
-            <select id="talla" name="talla" required>
-              <option value="" selected disabled>Selecciona una talla</option>
-              <option value="ajustable">Ajustable</option>
-              <option value="S/M">S/M</option>
-              <option value="L/XL">L/XL</option>
-            </select>
+            <input type="text" id="talla" name="talla" maxlength="20" placeholder="Ej. Ajustable" required>
           </div>
-
           <div class="form-group">
             <label for="stock">Stock</label>
             <input type="number" id="stock" name="stock" min="0" step="1" placeholder="0" required>
           </div>
-
           <div class="form-group">
             <label for="imagen">Imagen</label>
             <input type="file" id="imagen" name="imagen" accept="image/*" required>
           </div>
-
         </div>
-
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% for p in productos %}
+<!-- Modal: editar producto -->
+<div class="modal fade modal-usuario" id="modalEditarProducto{{p[0]}}" tabindex="-1" aria-labelledby="modalEditarProductoLabel{{p[0]}}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalEditarProductoLabel{{p[0]}}">Editar producto</h2>
+          <p class="modal-subtitle">Modifica los datos y guarda los cambios.</p>
+        </div>
+        <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form action="{{url_for('uProducto', id=p[0])}}" method="POST" enctype="multipart/form-data" autocomplete="off">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="nombre{{p[0]}}">Nombre</label>
+            <input type="text" id="nombre{{p[0]}}" name="nombre" maxlength="50" value="{{p[1]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="descripcion{{p[0]}}">Descripción</label>
+            <input type="text" id="descripcion{{p[0]}}" name="descripcion" maxlength="150" value="{{p[2]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="categoria{{p[0]}}">Categoría</label>
+            <input type="text" id="categoria{{p[0]}}" name="categoria" maxlength="60" value="{{p[3]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="precio{{p[0]}}">Precio</label>
+            <input type="number" id="precio{{p[0]}}" name="precio" min="0" step="0.01" value="{{p[4]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="color{{p[0]}}">Color</label>
+            <input type="text" id="color{{p[0]}}" name="color" maxlength="50" value="{{p[5]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="talla{{p[0]}}">Talla</label>
+            <input type="text" id="talla{{p[0]}}" name="talla" maxlength="20" value="{{p[6]}}" required>
+          </div>
+          <div class="form-group">
+            <label for="stock{{p[0]}}">Stock</label>
+            <input type="number" id="stock{{p[0]}}" name="stock" min="0" step="1" value="{{p[7]}}" required>
+          </div>
+          <!-- Sin archivo = conservar la imagen actual ({{p[8]}}) -->
+          <div class="form-group">
+            <label for="imagen{{p[0]}}">Imagen (opcional)</label>
+            <input type="file" id="imagen{{p[0]}}" name="imagen" accept="image/*">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar cambios</button>
         </div>
       </form>
-
-    </div>
-  </div>
-</div>
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-
-        {% for p in productos %}
-    <div class="col">
-        <div class="card h-100">
-        <img src="/static/img/{{p[8]}}" class="card-img-top" alt="...">
-        <div class="card-body">
-        <h5 class="card-title">{{p[1]}}</h5>
-        <p class="card-text">{{p[2]}}</p>
-        <h3>${{p[4]}}</h3>
-        </div>
-     </div>
-    </div>
-        {% endfor %}
     </div>
   </div>
 </div>
 
-                <article class="benefit">
-
-                    <span class="benefit-icon">
-                        🚚
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Envíos a todo México
-                        </strong>
-
-                        <span>
-                            Rápido y seguro
-                        </span>
-
-                    </div>
-
-                </article>
-
-
-                <article class="benefit">
-
-                    <span class="benefit-icon">
-                        🛡️
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Compra protegida
-                        </strong>
-
-                        <span>
-                            100% segura
-                        </span>
-
-                    </div>
-
-                </article>
-
-
-                <article class="benefit">
-
-                    <span class="benefit-icon">
-                        🔄
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Cambios y devoluciones
-                        </strong>
-
-                        <span>
-                            Fáciles y sencillos
-                        </span>
-
-                    </div>
-
-                </article>
-
-
-                <article class="benefit">
-
-                    <span class="benefit-icon">
-                        💙
-                    </span>
-
-                    <div>
-
-                        <strong>
-                            Atención personalizada
-                        </strong>
-
-                        <span>
-                            Estamos para ayudarte
-                        </span>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- COLECCIONES / MARCAS -->
-
-        <section
-            class="collections"
-            id="colecciones">
-
-            <div class="contenedor">
-
-                <header class="section-heading">
-
-                    <span class="section-script">
-                        Nuestras marcas
-                    </span>
-
-                    <h2>
-                        MARCAS DESTACADAS
-                    </h2>
-
-                    <p>
-                        Encuentra gorras de marcas reconocidas del
-                        mundo streetwear y urbano.
-                    </p>
-
-                </header>
-
-                <div class="collection-grid">
-
-                    <article class="collection-card">
-                        <h3>New Era</h3>
-                    </article>
-
-                    <article class="collection-card">
-                        <h3>Barbas Hats</h3>
-                    </article>
-
-                    <article class="collection-card">
-                        <h3>Dandy Hats</h3>
-                    </article>
-
-                    <article class="collection-card">
-                        <h3>Rude Awakenings</h3>
-                    </article>
-
-                    <article class="collection-card">
-                        <h3>InnedIt</h3>
-                    </article>
-
-                    <article class="collection-card">
-                        <h3>JC Hats</h3>
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- NOSOTROS -->
-
-        <section
-            class="story"
-            id="nosotros">
-
-            <div class="contenedor story-grid">
-
-
-                <article class="story-main">
-
-                    <span>
-                        Más que gorras
-                    </span>
-
-                    <h2>
-                        Una actitud
-                    </h2>
-
-                    <p>
-                        En Jarrito_Hats creemos que una gorra
-                        no solo complementa tu outfit: representa
-                        quién eres, qué te gusta y la actitud con
-                        la que sales al mundo.
-                    </p>
-
-                    <br>
-
-                    <a
-                        href="#contacto"
-                        class="btn btn-primary"
-                        style="width:max-content;">
-
-                        Conoce nuestra historia →
-
-                    </a>
-
-                </article>
-
-
-                <!-- ASIDE -->
-
-                <aside class="story-aside">
-
-                    <h3>
-                        🔥 Más buscadas
-                    </h3>
-
-                    <article class="aside-product">
-                        <div class="mini-cap">🧢</div>
-                        <div>
-                            <strong>New Era 9FORTY</strong>
-                            <span>$999 MXN</span>
-                        </div>
-                    </article>
-
-                    <article class="aside-product">
-                        <div class="mini-cap">🧢</div>
-                        <div>
-                            <strong>Barbas Hats Signature</strong>
-                            <span>$1,099 MXN</span>
-                        </div>
-                    </article>
-
-                    <article class="aside-product">
-                        <div class="mini-cap">🧢</div>
-                        <div>
-                            <strong>Dandy Hats Classic</strong>
-                            <span>$1,199 MXN</span>
-                        </div>
-                    </article>
-
-                    <article class="aside-product">
-                        <div class="mini-cap">🧢</div>
-                        <div>
-                            <strong>Rude Awakenings Original</strong>
-                            <span>$1,099 MXN</span>
-                        </div>
-                    </article>
-
-                </aside>
-
-            </div>
-
-        </section>
-
-
-        <!-- PRODUCTOS / CARRUSEL DE GORRAS -->
-
-        <section class="products" id="productos">
-
-            <div class="contenedor">
-
-                <header class="section-heading">
-                    <span class="section-script">Gorras destacadas</span>
-                    <h2>Compra tu próxima gorra</h2>
-                    <p>
-                        Una selección de modelos de New Era y Rude Awakenings,
-                        tomados como referencia de las tiendas que compartiste.
-                    </p>
-                </header>
-
-                <div class="hat-carousel" aria-label="Carrusel de gorras">
-
-                    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Gorra anterior">‹</button>
-
-                    <div class="hat-track" id="hatTrack">
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" alt="New Era New York Yankees Black on Black 59FIFTY" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>New York Yankees Black on Black 59FIFTY</h3>
-                                <div class="price-row"><span class="price">$999 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/products/new-york-yankees-black-on-black-59fifty-cerrada-10047322" target="_blank" rel="noopener noreferrer">Ver producto →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" alt="New Era México M 9FORTY A-Frame Snapback Verde" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era México</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>México M 9FORTY A-Frame Snapback Verde</h3>
-                                <div class="price-row"><span class="price">$559.30 MXN</span><span class="old-price">$799</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/products/mexico-m-9forty-a-frame-snapback-verde-15137811" target="_blank" rel="noopener noreferrer">Ver producto →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/mlb" alt="Selección de gorras New Era MLB" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era MLB</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>Colección MLB</h3>
-                                <div class="price-row"><span class="price">Desde $999 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/mlb" target="_blank" rel="noopener noreferrer">Ver colección →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-sale">Rude</span>
-                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings Crystal Black" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">Rude Awakenings</span>
-                                <h3>Rude Awakenings Crystal Black</h3>
-                                <div class="price-row"><span class="price">$2,099 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://almadetoro.com/products/rude-awakenings-black" target="_blank" rel="noopener noreferrer">Ver producto →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-sale">Rude</span>
-                                    <img src="https://almadetoro.com/cdn/shop/files/8504C3B0-6C7F-4979-AF6A-34C61588B736.jpg?v=1734204387" alt="Rude Awakenings colección" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>Rude Awakenings</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">Rude Awakenings</span>
-                                <h3>Selección Rude Awakenings</h3>
-                                <div class="price-row"><span class="price">Desde $1,599 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://almadetoro.com/collections/rude-awakenings" target="_blank" rel="noopener noreferrer">Ver colección →</a>
-                            </div>
-                        </article>
-
-                        <article class="hat-slide">
-                            <a href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer" class="hat-image-link">
-                                <div class="hat-image-wrap">
-                                    <span class="badge badge-new">New Era</span>
-                                    <img src="https://image.thum.io/get/width/700/crop/520/noanimate/https://www.newera.mx/collections/gorras-de-beisbol" alt="Gorras de béisbol New Era" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
-                                    <div class="hat-fallback">🧢<small>New Era Baseball</small></div>
-                                </div>
-                            </a>
-                            <div class="hat-info">
-                                <span class="product-brand">New Era</span>
-                                <h3>Selección de gorras de béisbol</h3>
-                                <div class="price-row"><span class="price">Desde $559 MXN</span></div>
-                                <a class="add-cart hat-buy" href="https://www.newera.mx/collections/gorras-de-beisbol" target="_blank" rel="noopener noreferrer">Explorar →</a>
-                            </div>
-                        </article>
-
-                    </div>
-
-                    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Siguiente gorra">›</button>
-                </div>
-
-                <div class="carousel-dots" id="carouselDots" aria-label="Seleccionar gorra"></div>
-
-            </div>
-
-        </section>
-
-        <!-- COMO COMPRAR -->
-
-        <section
-            class="how"
-            id="como-comprar">
-
-            <div class="contenedor">
-
-                <header class="section-heading">
-
-                    <span class="section-script">
-                        Fácil y rápido
-                    </span>
-
-                    <h2>
-                        ¿Cómo comprar?
-                    </h2>
-
-                    <p>
-                        En solo 4 pasos tienes tu gorra en camino.
-                    </p>
-
-                </header>
-
-
-                <ol class="steps-grid">
-
-                    <li class="step">
-
-                        <div class="step-number">
-                            1
-                        </div>
-
-                        <h3>
-                            Regístrate
-                        </h3>
-
-                        <p>
-                            Crea tu cuenta en unos segundos.
-                        </p>
-
-                    </li>
-
-
-                    <li class="step">
-
-                        <div class="step-number">
-                            2
-                        </div>
-
-                        <h3>
-                            Explora
-                        </h3>
-
-                        <p>
-                            Busca tu estilo favorito.
-                        </p>
-
-                    </li>
-
-
-                    <li class="step">
-
-                        <div class="step-number">
-                            3
-                        </div>
-
-                        <h3>
-                            Compra
-                        </h3>
-
-                        <p>
-                            Agrega al carrito y realiza tu pedido.
-                        </p>
-
-                    </li>
-
-
-                    <li class="step">
-
-                        <div class="step-number">
-                            4
-                        </div>
-
-                        <h3>
-                            Disfruta
-                        </h3>
-
-                        <p>
-                            Recibe tu gorra y úsala con actitud.
-                        </p>
-
-                    </li>
-
-                </ol>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROMOCIÓN -->
-
-        <section class="promo">
-
-            <div class="contenedor">
-
-                <article class="promo-card">
-
-                    <div class="promo-copy">
-
-                        <span>
-                            Drop limitado
-                        </span>
-
-                        <h2>
-                            Ediciones especiales
-                        </h2>
-
-                        <p>
-                            No te quedes sin la tuya.
-                            Descubre modelos y ediciones especiales de nuestras
-                            marcas invitadas antes de que se agoten.
-                        </p>
-
-                        <a
-                            class="btn btn-primary"
-                            href="#productos">
-
-                            Ver ahora →
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- INSTAGRAM -->
-
-        <section class="social-feed">
-
-            <div class="contenedor">
-
-                <header class="section-heading">
-
-                    <span class="section-script">
-                        Comunidad
-                    </span>
-
-                    <h2>
-                        Síguenos en Instagram
-                    </h2>
-
-                    <p>
-                        Comparte tu estilo con
-                        <strong>#JarritoHats</strong>.
-                    </p>
-
-                </header>
-
-
-                <div class="social-grid">
-
-                    <div class="social-item">
-                        🧢
-                    </div>
-
-                    <div class="social-item">
-                        🧢
-                    </div>
-
-                    <div class="social-item">
-                        🧢
-                    </div>
-
-                    <div class="social-item">
-                        🧢
-                    </div>
-
-                    <div class="social-item">
-                        🧢
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- NEWSLETTER -->
-
-        <section class="newsletter">
-
-            <div class="contenedor newsletter-inner">
-
-                <div class="newsletter-title">
-
-                    <span class="newsletter-icon">
-                        ✉
-                    </span>
-
-                    <div>
-
-                        <h2>
-                            Únete a nuestra comunidad
-                        </h2>
-
-                        <p>
-                            Recibe ofertas exclusivas y novedades.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <form
-                    class="newsletter-form"
-                    id="newsletterForm">
-
-                    <input
-                        id="newsletterEmail"
-                        type="email"
-                        placeholder="Tu correo electrónico"
-                        aria-label="Correo electrónico"
-                        required>
-
-                    <button type="submit">
-                        Suscribirme →
-
-                    </button>
-
-                </form>
-
-            </div>
-
-        </section>
-
-
-<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<!-- Modal: eliminar producto -->
+<div class="modal fade" id="deleteProducto{{p[0]}}" tabindex="-1" aria-labelledby="deleteProductoLabel{{p[0]}}" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <h1 class="modal-title fs-5" id="deleteProductoLabel{{p[0]}}">Eliminar producto</h1>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body">
-        ...
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div>
+      <form action="{{url_for('dProducto', id=p[0])}}" method="post">
+        <div class="modal-body">
+          <p>¿Seguro que deseas eliminar el producto: {{p[1]}}?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">Eliminar producto</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
+{% endfor %}
+
 {% endblock %}

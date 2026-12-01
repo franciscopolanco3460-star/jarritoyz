@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 10-11-2026 a las 20:54:38
+-- Tiempo de generación: 01-12-2026 a las 22:37:36
 -- Versión del servidor: 8.0.43
 -- Versión de PHP: 7.4.9
 
@@ -36,8 +36,83 @@ CREATE TABLE `producto` (
   `color` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
   `talla` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL,
   `stock` int NOT NULL,
-  `imagen` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci NOT NULL
+  `imagen` varchar(100) COLLATE utf8mb4_spanish_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `producto`
+--
+
+INSERT INTO `producto` (`idproducto`, `nombre`, `descripcion`, `categoria`, `precio`, `color`, `talla`, `stock`, `imagen`) VALUES
+(2, 'Gorra Barbas Hats Snapback Negro Clasico', 'Snapback negra de visera plana con logo bordado en 3D al frente. Ideal para uso diario y estilo urbano.', 'Gorra Snapback', 429, 'Negro', 'Ajustable', 85, ''),
+(3, 'Gorra Barbas Hats Dad Hat Agave', 'Dad hat de algodÃ³n lavado con bordado de agave azul. Visera curva, banda trasera con hebilla metÃ¡lica.', 'Gorra Dad Hat', 399, 'Beige', 'Unitalla', 70, ''),
+(4, 'Gorra Barbas Hats Trucker Catrina', 'Trucker con bordado de calavera catrina inspirado en el DÃ­a de Muertos. Malla transpirable y snapback.', 'Gorra Trucker', 459, 'Negro con rojo', 'Ajustable', 45, ''),
+(5, 'Gorra Barbas Hats Snapback Aguila', 'Snapback con Ã¡guila mexicana bordada en hilo dorado sobre panel frontal estructurado.', 'Gorra Snapback', 449, 'Verde olivo', 'Ajustable', 50, ''),
+(6, 'Gorra Barbas Hats Curva Guadalajara 33', 'Gorra curva de poliÃ©ster con parche \'GDL 33\' en relieve, homenaje a Guadalajara. Cierre de velcro.', 'Gorra Curva', 419, 'Azul marino', 'Ajustable', 40, ''),
+(7, 'Gorra Barbas Hats Trucker Nopal', 'Trucker con nopal bordado al frente y malla verde trasera. DiseÃ±o inspirado en la cultura mexicana.', 'Gorra Trucker', 439, 'Verde', 'Ajustable', 38, ''),
+(8, 'Gorra Barbas Hats Dad Hat Lucha Libre', 'Dad hat con mÃ¡scara de luchador bordada. AlgodÃ³n suave, visera curva y cierre ajustable de tela.', 'Gorra Dad Hat', 409, 'Rojo', 'Unitalla', 55, ''),
+(9, 'Gorra Charly Deportiva Negra Logo', 'Gorra deportiva de poliÃ©ster ligero con logo Charly bordado. Banda interna absorbente de sudor.', 'Gorra Deportiva', 249, 'Negro', 'Unitalla', 120, ''),
+(10, 'Gorra Charly Running Azul Marino', 'Gorra para correr con tela de secado rÃ¡pido y perforaciones laterales. Logo reflejante en la parte trasera.', 'Gorra Deportiva', 279, 'Azul marino', 'Ajustable', 90, ''),
+(11, 'Gorra Charly Training Blanca', 'Gorra de entrenamiento en blanco con visera pre-curva, ligera y transpirable. Cierre ajustable de velcro.', 'Gorra Deportiva', 239, 'Blanco', 'Ajustable', 100, ''),
+(12, 'Gorra Charly Tricolor Mexico', 'Gorra con detalles en verde, blanco y rojo, escudo bordado y cierre ajustable. Perfecta para apoyar al Tri.', 'Gorra Futbol', 269, 'Verde, blanco y rojo', 'Ajustable', 110, ''),
+(13, 'Gorra Pirma Beisbolera Roja', 'Gorra clÃ¡sica de bÃ©isbol en algodÃ³n con logo Pirma bordado. Seis paneles y cierre ajustable de tela.', 'Gorra Beisbolera', 229, 'Rojo', 'Ajustable', 95, ''),
+(14, 'Gorra Pirma Deportiva Gris', 'Gorra deportiva gris jaspe con visera curva. Tela suave y ligera para uso diario o entrenamiento.', 'Gorra Deportiva', 219, 'Gris', 'Unitalla', 80, ''),
+(15, 'Gorra Pirma Futbol Tricolor', 'Gorra de fÃºtbol con franjas tricolores y escudo bordado frontal. Cierre ajustable con hebilla.', 'Gorra Futbol', 249, 'Verde, blanco y rojo', 'Ajustable', 75, ''),
+(16, 'Gorra Pirma Trucker Negra Malla', 'Trucker negra con panel frontal liso y malla trasera. Logo Pirma en relieve y cierre snapback.', 'Gorra Trucker', 239, 'Negro', 'Ajustable', 65, ''),
+(17, 'Gorra Tardan Charra Beige', 'Gorra estilo charro en gabardina beige con detalle de piel en la visera. Acabado artesanal jalisciense.', 'Gorra Charra', 389, 'Beige', 'M/L', 35, ''),
+(18, 'Gorra Tardan Western Cafe', 'Gorra western en tela de lona color cafÃ© con costuras contrastantes y banda interior de algodÃ³n.', 'Gorra Western', 369, 'CafÃ©', 'L/XL', 30, ''),
+(19, 'Gorra Tardan Piel Vaquera Negra', 'Gorra con panel frontal de piel sintÃ©tica negra y bordado de herradura. Estilo vaquero mexicano.', 'Gorra Western', 429, 'Negro', 'M/L', 28, ''),
+(20, 'Gorra Tardan Trucker Rodeo', 'Trucker con parche de jinete de rodeo y malla trasera color arena. Cierre snapback resistente.', 'Gorra Trucker', 349, 'Arena y cafÃ©', 'Ajustable', 42, ''),
+(21, 'Gorra Corona Extra Playera Azul', 'Gorra ligera en azul con logo Corona Extra bordado. Ideal para playa y dÃ­as soleados.', 'Gorra Promocional', 199, 'Azul', 'Unitalla', 150, ''),
+(22, 'Gorra Corona Dad Hat Beige', 'Dad hat de algodÃ³n beige con corona bordada al frente. Visera curva y cierre de hebilla.', 'Gorra Dad Hat', 219, 'Beige', 'Unitalla', 130, ''),
+(23, 'Gorra Tecate Trucker Roja', 'Trucker roja con logo Tecate en el frente y malla trasera negra. Cierre snapback ajustable.', 'Gorra Trucker', 189, 'Rojo', 'Ajustable', 140, ''),
+(24, 'Gorra Tecate Snapback Negra', 'Snapback negra con logo Tecate bordado en rojo y blanco. Visera plana y panel estructurado.', 'Gorra Snapback', 209, 'Negro', 'Ajustable', 115, ''),
+(25, 'Gorra Modelo Especial Dorada', 'Gorra en tono dorado mate con logo Modelo Especial bordado. Cierre ajustable de velcro.', 'Gorra Promocional', 219, 'Dorado', 'Ajustable', 100, ''),
+(26, 'Gorra Negra Modelo Snapback', 'Snapback negra con logo Negra Modelo en hilo dorado. Visera plana, forro interno suave.', 'Gorra Snapback', 229, 'Negro y dorado', 'Ajustable', 90, ''),
+(27, 'Gorra Victoria Trucker Roja', 'Trucker en rojo con parche Cerveza Victoria al frente. Malla transpirable y cierre snapback.', 'Gorra Trucker', 189, 'Rojo', 'Ajustable', 105, ''),
+(28, 'Gorra Jose Cuervo Tequilera Negra', 'Gorra negra con logo del cuervo bordado en blanco. Homenaje a la tradiciÃ³n tequilera de Jalisco.', 'Gorra Tequilera', 299, 'Negro', 'Ajustable', 60, ''),
+(29, 'Gorra Jose Cuervo Dad Hat Agave', 'Dad hat color arena con bordado de agave y logo Cuervo. AlgodÃ³n lavado y hebilla metÃ¡lica.', 'Gorra Dad Hat', 289, 'Arena', 'Unitalla', 55, ''),
+(30, 'Gorra Sauza Trucker Verde', 'Trucker verde con logo Sauza en el frente y malla trasera. Cierre snapback y visera semicurva.', 'Gorra Trucker', 259, 'Verde', 'Ajustable', 48, ''),
+(31, 'Gorra Herradura Snapback Verde', 'Snapback verde oscuro con herradura bordada en hilo dorado. Visera plana y panel estructurado.', 'Gorra Tequilera', 319, 'Verde oscuro', 'Ajustable', 44, ''),
+(32, 'Gorra Chivas Rojiblanca', 'Gorra roja y blanca con escudo del Guadalajara bordado. Visera curva y cierre ajustable.', 'Gorra Futbol', 349, 'Rojo y blanco', 'Ajustable', 125, ''),
+(33, 'Gorra Club America Aguila', 'Gorra amarilla con escudo del Club AmÃ©rica bordado al frente. Visera curva y banda ajustable.', 'Gorra Futbol', 349, 'Amarillo', 'Ajustable', 125, ''),
+(34, 'Gorra Pumas UNAM Azul Oro', 'Gorra azul marino con escudo Pumas en hilo dorado. Seis paneles y cierre de velcro.', 'Gorra Futbol', 339, 'Azul y dorado', 'Ajustable', 90, ''),
+(35, 'Gorra Tigres UANL Felino', 'Gorra amarilla con tigre bordado y detalles azules. Visera curva y cierre ajustable.', 'Gorra Futbol', 339, 'Amarillo y azul', 'Ajustable', 85, ''),
+(36, 'Gorra Rayados Monterrey Azul', 'Gorra azul marino con franjas y escudo del Monterrey. Tela suave y cierre ajustable.', 'Gorra Futbol', 339, 'Azul marino', 'Ajustable', 85, ''),
+(37, 'Gorra Cruz Azul La Maquina', 'Gorra azul rey con escudo del Cruz Azul bordado. Visera curva y cierre de hebilla.', 'Gorra Futbol', 329, 'Azul rey', 'Ajustable', 95, ''),
+(38, 'Gorra Atlas FC Rojinegra', 'Gorra rojinegra con zorro bordado al frente. Visera curva y banda ajustable.', 'Gorra Futbol', 329, 'Rojo y negro', 'Ajustable', 70, ''),
+(39, 'Gorra Toluca FC Diablo Rojo', 'Gorra roja con escudo del Toluca bordado. Panel frontal estructurado y cierre snapback.', 'Gorra Futbol', 329, 'Rojo', 'Ajustable', 60, ''),
+(40, 'Gorra Santos Laguna Guerrero', 'Gorra verde y blanca con escudo del Santos Laguna al frente. Visera curva, cierre ajustable.', 'Gorra Futbol', 319, 'Verde y blanco', 'Ajustable', 55, ''),
+(41, 'Gorra Charros de Jalisco Beisbol', 'Gorra de bÃ©isbol azul con logo de los Charros de Jalisco. Ajuste cerrado en tela elÃ¡stica.', 'Gorra Beisbolera', 379, 'Azul', '7 1/4', 40, ''),
+(42, 'Gorra Diablos Rojos Mexico', 'Gorra roja con la D clÃ¡sica de los Diablos Rojos del MÃ©xico. Ajuste cerrado, seis paneles.', 'Gorra Beisbolera', 389, 'Rojo', '7 3/8', 50, ''),
+(43, 'Gorra Sultanes de Monterrey', 'Gorra roja de bÃ©isbol con logo Sultanes bordado. Visera curva y ajuste elÃ¡stico cÃ³modo.', 'Gorra Beisbolera', 379, 'Rojo', '7 1/2', 35, ''),
+(44, 'Gorra Tomateros de Culiacan', 'Gorra guinda con la T caracterÃ­stica de los Tomateros bordada. Visera curva y ajuste cerrado.', 'Gorra Beisbolera', 379, 'Guinda', '7 1/4', 40, ''),
+(45, 'Gorra Naranjeros de Hermosillo', 'Gorra naranja de bÃ©isbol con logo Naranjeros bordado en blanco. Ajuste elÃ¡stico y visera curva.', 'Gorra Beisbolera', 369, 'Naranja', '7 3/8', 32, ''),
+(46, 'Gorra Lucha Libre AAA Mascara', 'Snapback negra con mÃ¡scara AAA bordada en hilo plateado. Visera plana y cierre ajustable.', 'Gorra Lucha Libre', 359, 'Negro y plata', 'Ajustable', 65, ''),
+(47, 'Gorra Lucha Libre CMLL Roja', 'Gorra roja con logo del Consejo Mundial de Lucha Libre al frente. Cierre snapback.', 'Gorra Lucha Libre', 349, 'Rojo', 'Ajustable', 58, ''),
+(48, 'Gorra Bimbo Retro Blanca', 'Gorra retro blanca con logo clÃ¡sico de Bimbo bordado. Visera curva y banda ajustable.', 'Gorra Retro', 229, 'Blanco', 'Unitalla', 72, ''),
+(49, 'Gorra Sabritas Trucker Amarilla', 'Trucker amarilla con logo Sabritas al frente y malla trasera blanca. Cierre snapback.', 'Gorra Trucker', 199, 'Amarillo', 'Ajustable', 88, ''),
+(50, 'Gorra Pacifico Trucker Azul', 'Trucker azul con logo PacÃ­fico y malla trasera. Estilo surfero, cierre snapback ajustable.', 'Gorra Trucker', 199, 'Azul', 'Ajustable', 96, '');
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `producto`
+--
+ALTER TABLE `producto`
+  ADD PRIMARY KEY (`idproducto`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `producto`
+--
+ALTER TABLE `producto`
+  MODIFY `idproducto` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -6,6 +6,10 @@ from models.entities.User import User
 from models.ModelUser import ModelUser
 from werkzeug.security import generate_password_hash
 from flask_mail import Mail
+from flask_weasyprint import HTML, render_pdf
+from werkzeug.utils import secure_filename
+from datetime import datetime
+import os
 
 jarritohatsApp = Flask(__name__)
 adminUsuarios  = LoginManager(jarritohatsApp)
@@ -78,9 +82,9 @@ def home_user():
         selProducto.execute("SELECT * FROM producto")
         p = selProducto.fetchall()
         selProducto.close()
-        return render_template('user.html', producto=p)
+        return render_template('home_user.html', productos=p)
     else:
-        return render_template('user.html')
+        return render_template('home_user.html')
 
 @jarritohatsApp.route('/sUsuario', methods=['GET', 'POST'])
 @login_required
@@ -142,11 +146,110 @@ def dUsuario(id):
 @jarritohatsApp.route('/sProducto', methods=['GET', 'POST'])
 @login_required
 def sProducto():
+    if current_user.perfil == 'A':
         selProducto = db.connection.cursor()
-        selProducto.execute('SELECT = FROM prodcuto')
+        selProducto.execute("SELECT * FROM producto")
         p = selProducto.fetchall()
         selProducto.close()
-        return render_template('producto.html', prodcuto=p)
+        return render_template('producto.html', productos=p)
+    else:
+        return redirect(url_for('home'))
+
+@jarritohatsApp.route('/iProducto', methods=['GET', 'POST'])
+@login_required
+def iProducto():
+    if current_user.perfil != 'A':
+        return redirect(url_for('home'))
+    if request.method == 'POST':
+        nombre      = request.form['nombre']
+        descripcion = request.form['descripcion']
+        categoria   = request.form['categoria']
+        precio      = request.form['precio']
+        color       = request.form['color']
+        talla       = request.form['talla']
+        stock       = request.form['stock']
+        archivo     = request.files['imagen']
+        imagen      = secure_filename(archivo.filename)
+        archivo.save(os.path.join(jarritohatsApp.root_path, 'static', 'img', imagen))
+        regProducto = db.connection.cursor()
+        regProducto.execute("INSERT INTO producto (nombre, descripcion, categoria, precio, color, talla, stock, imagen) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)", (nombre, descripcion, categoria, precio, color, talla, stock, imagen))
+        db.connection.commit()
+        regProducto.close()
+        flash('Producto registrado satisfactoriamente')
+        return redirect(url_for('sProducto'))
+    else:
+        return redirect(url_for('sProducto'))
+
+@jarritohatsApp.route('/uProducto/<int:id>', methods=['GET', 'POST'])
+@login_required
+def uProducto(id):
+    if current_user.perfil != 'A':
+        return redirect(url_for('home'))
+    if request.method == 'POST':
+        nombre      = request.form['nombre']
+        descripcion = request.form['descripcion']
+        categoria   = request.form['categoria']
+        precio      = request.form['precio']
+        color       = request.form['color']
+        talla       = request.form['talla']
+        stock       = request.form['stock']
+        archivo     = request.files['imagen']
+        actProducto = db.connection.cursor()
+        if archivo and archivo.filename != '':
+            imagen = secure_filename(archivo.filename)
+            archivo.save(os.path.join(jarritohatsApp.root_path, 'static', 'img', imagen))
+            actProducto.execute("UPDATE producto SET nombre=%s, descripcion=%s, categoria=%s, precio=%s, color=%s, talla=%s, stock=%s, imagen=%s WHERE idproducto=%s", (nombre, descripcion, categoria, precio, color, talla, stock, imagen, id))
+        else:
+            actProducto.execute("UPDATE producto SET nombre=%s, descripcion=%s, categoria=%s, precio=%s, color=%s, talla=%s, stock=%s WHERE idproducto=%s", (nombre, descripcion, categoria, precio, color, talla, stock, id))
+        db.connection.commit()
+        actProducto.close()
+        flash('Producto editado')
+        return redirect(url_for('sProducto'))
+    else:
+        return redirect(url_for('sProducto'))
+
+@jarritohatsApp.route('/dProducto/<int:id>', methods=['GET', 'POST'])
+@login_required
+def dProducto(id):
+    if current_user.perfil != 'A':
+        return redirect(url_for('home'))
+    if request.method == 'POST':
+        delProducto = db.connection.cursor()
+        delProducto.execute("DELETE FROM producto WHERE idproducto=%s", (id,))
+        db.connection.commit()
+        delProducto.close()
+        flash('Producto eliminado')
+        return redirect(url_for('sProducto'))
+    else:
+        return redirect(url_for('sProducto'))
+
+@jarritohatsApp.route('/reporte', methods=['GET'])
+@login_required
+def reporte():
+    if current_user.perfil == 'A':
+        selProducto = db.connection.cursor()
+        selProducto.execute("SELECT idproducto, nombre, categoria, precio, stock FROM producto")
+        p = selProducto.fetchall()
+        selProducto.close()
+        fecha = datetime.now().strftime('%d/%m/%Y %H:%M')
+        return render_template('reporte.html', productos=p, fecha=fecha, total=len(p), pdf=False)
+    else:
+        return redirect(url_for('home'))
+
+@jarritohatsApp.route('/reportePDF', methods=['GET'])
+@login_required
+def reportePDF():
+    if current_user.perfil == 'A':
+        selProducto = db.connection.cursor()
+        selProducto.execute("SELECT idproducto, nombre, categoria, precio, stock FROM producto")
+        p = selProducto.fetchall()
+        selProducto.close()
+        fecha = datetime.now().strftime('%d/%m/%Y %H:%M')
+        html = render_template('reporte.html', productos=p, fecha=fecha, total=len(p), pdf=True)
+        descargar = request.args.get('descargar') == '1'
+        return render_pdf(HTML(string=html), download_filename='reporte_productos.pdf', automatic_download=descargar)
+    else:
+        return redirect(url_for('home'))
 
 
 @jarritohatsApp.route('/home_admin', methods=['GET', 'POST'])
